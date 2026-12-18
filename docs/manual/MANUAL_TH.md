@@ -453,8 +453,8 @@ python3 tools/pcv_hwtest.py --gui --ask
 <a id="s25"></a>
 ## 25. เครดิตและสัญญาอนุญาต
 
-Engineered by Natthakorn Kasamsumran, Ph.D. | Department of Electrical Engineering, Faculty of Engineering,
-Chulalongkorn University · by NKR ESID CUEE
+Engineered by Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID) Research Laboratory,
+Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University.
 
 สร้างบน Picamera2 และ libcamera ของ Raspberry Pi · ได้แนวคิดจาก RPiCamGUI (Gordon999), raspiCam (Lillifee) และ
 RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) ซึ่งเป็น MIT ทั้งหมด ไม่ได้คัดลอกโค้ด

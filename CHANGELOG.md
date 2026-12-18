@@ -3,6 +3,8 @@
 ## Unreleased (in the repository, not yet a release zip)
 - Hardware test `tools/pcv_hwtest.py` (cameras, controls, every format, ffprobe, app worker, window, questions) → report + archive for feedback.
 - Fix: ffmpeg (time-lapse video) no longer reads the terminal's keyboard input.
+- Fix: long slider labels wrap on small screens (800×480) instead of pushing the value out; "EV compensation" label.
+- Credits wording; README badges (Host tests, release, licence, Raspberry Pi, Picamera2, website).
 - Docs: detailed user manual (English / Thai), website (GitHub Pages), separate English / Thai READMEs, CI tests, issue templates.
 
 ## 1.0.0 – 2026-12-18

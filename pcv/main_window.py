@@ -11,7 +11,7 @@ from PyQt5.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QFileDialog
                              QVBoxLayout, QWidget)
 
 from . import config as cfgmod
-from .brand import APP_NAME, C, CREDIT, LICENSE, MAKER, VERSION, TAGLINE_EN, TAGLINE_TH, COPYRIGHT
+from .brand import APP_NAME, C, CREDIT, LICENSE, VERSION, TAGLINE_EN, TAGLINE_TH, COPYRIGHT
 from .controls import (AF_MODES, AF_RANGES, AWB_MODES, DENOISE, EXPOSURE_MODES,
                        METERING, ctrl_range, has, iso_label, shutter_label, shutter_stops)
 from .formats import (QUALITY_ORDER, STILL_FORMATS, VIDEO_FORMATS, VIDEO_FPS,
@@ -591,7 +591,7 @@ class MainWindow(QMainWindow):
 
     def _about_html(self):
         tag = TAGLINE_TH if get_lang() == "th" else TAGLINE_EN
-        return (f"<b>{APP_NAME} {VERSION}</b> – {tag}<br>{MAKER}<br><br>{CREDIT}<br><br>"
+        return (f"<b>{APP_NAME} {VERSION}</b> – {tag}<br><br>{CREDIT}<br><br>"
                 f"{COPYRIGHT}<br>{LICENSE}")
 
     # ================================================================== screen size

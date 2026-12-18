@@ -1,4 +1,4 @@
-name: tests
+name: Host tests
 on:
   push:
   pull_request:
@@ -6,8 +6,8 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: System packages
@@ -17,7 +17,7 @@ jobs:
             libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxcb-xfixes0 \
             libxcb-shape0 libxcb-cursor0
       - name: Python packages
-        run: pip install PyQt5 numpy pillow opencv-python-headless markdown pyflakes
+        run: pip install PyQt5 numpy pillow opencv-python-headless "markdown==3.11" pyflakes
       - name: Lint
         run: python -m pyflakes pcv picamvision.py tools || true
       - name: Picamera2 backend (fake camera, 5 sensors x Pi 4 / Pi 5)

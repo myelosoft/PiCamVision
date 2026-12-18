@@ -6,6 +6,15 @@
 ภาพนิ่ง · วิดีโอ · ไทม์แลปส์ – อัตโนมัติทั้งหมดหรือปรับเองทุกค่า – ไม่ต้องพิมพ์คำสั่ง</p>
 
 <p align="center">
+<a href="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml"><img alt="Host tests" src="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml/badge.svg"></a>
+<a href="CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.0-2EA8FF"></a>
+<a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+<a href="https://www.raspberrypi.com/documentation/accessories/camera.html"><img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-5%20%C2%B7%204%20%C2%B7%203%20%C2%B7%20Zero%202%20W-C51A4A?logo=raspberrypi&logoColor=white"></a>
+<a href="https://github.com/raspberrypi/picamera2"><img alt="Picamera2" src="https://img.shields.io/badge/Picamera2-libcamera-1a1a2e"></a>
+<a href="https://myelosoft.github.io/PiCamVision/"><img alt="Website" src="https://img.shields.io/badge/website-myelosoft.github.io-0f1419"></a>
+</p>
+
+<p align="center">
 <a href="https://myelosoft.github.io/PiCamVision/">เว็บไซต์</a> ·
 <a href="docs/manual/MANUAL_TH.md">คู่มือการใช้งาน</a> ·
 <a href="README.md">English</a> ·
@@ -86,8 +95,8 @@ python3 tools/pcv_hwtest.py --gui --ask     # --quick ใช้ 1-2 นาที
 
 ## เครดิตและสัญญาอนุญาต
 
-Engineered by **Natthakorn Kasamsumran, Ph.D.** | Department of Electrical Engineering, Faculty of
-Engineering, Chulalongkorn University · by NKR ESID CUEE
+Engineered by **Dr. Natthakorn Kasamsumran (NKR)**, Embedded Systems and IC Design (ESID) Research
+Laboratory, Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University.
 
 สร้างบน [Picamera2](https://github.com/raspberrypi/picamera2) และ libcamera ของ Raspberry Pi · ได้แนวคิดจาก
 RPiCamGUI (Gordon999), raspiCam (Lillifee) และ RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) –

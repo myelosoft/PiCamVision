@@ -156,7 +156,7 @@ the picture does not jump.
 |---|---|---|
 | **Shutter speed** | How long the sensor collects light (1/10000 s … the sensor maximum). | Fast (1/500 s) freezes motion; slow lets in more light. Maximum depends on the camera: about 1 s (Camera Module 1), 11 s (Camera Module 2), 112 s (Camera Module 3), over 10 minutes (HQ Camera). |
 | **Gain (ISO)** | Electronic amplification. 1.0× ≈ ISO 100. | Higher gain = brighter but more noise. Prefer a longer shutter if the subject is still. |
-| **Brightness compensation (EV)** | Only with Auto exposure: makes Auto aim brighter (+) or darker (−). | +1 EV = twice as bright. |
+| **EV compensation** | Only with Auto exposure: makes Auto aim brighter (+) or darker (−). | +1 EV = twice as bright. |
 | **Metering** | Where Auto measures: centre-weighted, spot (small centre area), matrix (whole picture). | Spot is good for a small bright subject on a dark background. |
 | **Exposure mode** | Normal, Short (prefers fast shutter for movement), Long (prefers long shutter in low light). | – |
 
@@ -449,8 +449,8 @@ Send the archive, or open a GitHub issue with the **Hardware test report** templ
 
 ## 25. Credits and licence
 
-Engineered by Natthakorn Kasamsumran, Ph.D. | Department of Electrical Engineering, Faculty of Engineering,
-Chulalongkorn University · by NKR ESID CUEE.
+Engineered by Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID) Research Laboratory,
+Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University.
 
 Built on Picamera2 and libcamera by Raspberry Pi. Ideas from RPiCamGUI (Gordon999), raspiCam (Lillifee) and
 RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) – all MIT licensed; no code was copied.

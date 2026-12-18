@@ -71,6 +71,7 @@ class SliderRow(QWidget):
         self.lbl = QLabel(text)
         self.lbl.setObjectName("rowlabel")
         self.lbl.setMinimumWidth(40)
+        self.lbl.setWordWrap(True)   # long labels wrap on small screens instead of pushing the value out
         self.val = QLabel("")
         self.val.setObjectName("rowvalue")
         self.val.setAlignment(Qt.AlignRight | Qt.AlignVCenter)

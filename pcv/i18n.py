@@ -85,7 +85,7 @@ T = {
     "gain_iso": ("Gain (ISO)", "เกน (ISO)"),
     "video_shutter_hint": ("In video the shutter cannot be longer than one frame (1/fps).",
                            "ในโหมดวิดีโอ ชัตเตอร์ยาวได้ไม่เกิน 1 เฟรม (1/fps)"),
-    "ev": ("Brightness compensation (EV)", "ชดเชยแสง (EV)"),
+    "ev": ("EV compensation", "ชดเชยแสง (EV)"),
     "metering": ("Metering", "การวัดแสง"),
     "met_0": ("Centre-weighted", "เน้นกลางภาพ"),
     "met_1": ("Spot", "เฉพาะจุด"),

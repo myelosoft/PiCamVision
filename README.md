@@ -6,6 +6,15 @@
 Photo · video · time-lapse – fully automatic or fully manual – no command line.</p>
 
 <p align="center">
+<a href="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml"><img alt="Host tests" src="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml/badge.svg"></a>
+<a href="CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.0-2EA8FF"></a>
+<a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+<a href="https://www.raspberrypi.com/documentation/accessories/camera.html"><img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-5%20%C2%B7%204%20%C2%B7%203%20%C2%B7%20Zero%202%20W-C51A4A?logo=raspberrypi&logoColor=white"></a>
+<a href="https://github.com/raspberrypi/picamera2"><img alt="Picamera2" src="https://img.shields.io/badge/Picamera2-libcamera-1a1a2e"></a>
+<a href="https://myelosoft.github.io/PiCamVision/"><img alt="Website" src="https://img.shields.io/badge/website-myelosoft.github.io-0f1419"></a>
+</p>
+
+<p align="center">
 <a href="https://myelosoft.github.io/PiCamVision/">Website</a> ·
 <a href="docs/manual/MANUAL_EN.md">User manual</a> ·
 <a href="README.th.md">ภาษาไทย</a> ·
@@ -105,8 +114,8 @@ Do not install `opencv-python` (with Qt) next to PyQt5 on the Pi; use `python3-o
 
 ## Credits and licence
 
-Engineered by **Natthakorn Kasamsumran, Ph.D.** | Department of Electrical Engineering, Faculty of
-Engineering, Chulalongkorn University · by NKR ESID CUEE.
+Engineered by **Dr. Natthakorn Kasamsumran (NKR)**, Embedded Systems and IC Design (ESID) Research
+Laboratory, Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University.
 
 Built on [Picamera2](https://github.com/raspberrypi/picamera2) and libcamera by Raspberry Pi. Ideas from
 RPiCamGUI (Gordon999), raspiCam (Lillifee) and RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) –

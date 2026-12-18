@@ -50,8 +50,8 @@ TEMPLATE = """<!DOCTYPE html>
   <aside>{toc}</aside>
   <article>{body}</article>
 </div>
-<footer><div class="wrap">PiCamVision {version} · © 2026 Dr. Natthakorn Kasamsumran (NKR), ESID Research Laboratory,
-Chulalongkorn University · MIT · <a href="https://github.com/myelosoft/PiCamVision/edit/main/docs/manual/{src}">{edit}</a></div></footer>
+<footer><div class="wrap">PiCamVision {version} · © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID)
+Research Laboratory, Chulalongkorn University · MIT · <a href="https://github.com/myelosoft/PiCamVision/edit/main/docs/manual/{src}">{edit}</a></div></footer>
 </body>
 </html>
 """
