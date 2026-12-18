@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiCamVision – User manual</title>
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="../../assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="lang-en">
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/img/icon.png" alt=""> PiCamVision <small>NKR ESID CUEE</small></a>
+  <div class="links" style="display:flex">
+    <a href="../../">Home</a>
+    <a href="../th/">ไทย</a>
+    <a href="https://github.com/myelosoft/PiCamVision">GitHub ↗</a>
+  </div>
+</div></nav>
+<div class="doc">
+  <aside><div class="toc">
+<ul>
+<li><a href="#picamvision-user-manual">PiCamVision User Manual</a><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#1-what-you-need">1. What you need</a></li>
+<li><a href="#2-connect-the-camera">2. Connect the camera</a></li>
+<li><a href="#3-install">3. Install</a></li>
+<li><a href="#4-start-the-app">4. Start the app</a></li>
+<li><a href="#5-the-screen">5. The screen</a></li>
+<li><a href="#6-taking-photos-in-auto">6. Taking photos in Auto</a></li>
+<li><a href="#7-manual-exposure">7. Manual exposure</a></li>
+<li><a href="#8-white-balance-colour">8. White balance (colour)</a></li>
+<li><a href="#9-focus">9. Focus</a></li>
+<li><a href="#10-picture-look-zoom-flip-hdr-and-tuning">10. Picture look, zoom, flip, HDR and tuning</a></li>
+<li><a href="#11-photo-files">11. Photo files</a></li>
+<li><a href="#12-video">12. Video</a></li>
+<li><a href="#13-time-lapse">13. Time-lapse</a></li>
+<li><a href="#14-where-files-go-names-json-and-csv">14. Where files go: names, JSON and CSV</a></li>
+<li><a href="#15-making-a-dataset-microscope-example">15. Making a dataset (microscope example)</a></li>
+<li><a href="#16-live-view-helpers">16. Live view helpers</a></li>
+<li><a href="#17-presets">17. Presets</a></li>
+<li><a href="#18-gallery">18. Gallery</a></li>
+<li><a href="#19-screens-touch-mouse-and-keyboard">19. Screens, touch, mouse and keyboard</a></li>
+<li><a href="#20-command-line-and-settings-file">20. Command line and settings file</a></li>
+<li><a href="#21-hardware-test-and-feedback">21. Hardware test and feedback</a></li>
+<li><a href="#22-troubleshooting">22. Troubleshooting</a></li>
+<li><a href="#23-update-and-uninstall">23. Update and uninstall</a></li>
+<li><a href="#24-glossary">24. Glossary</a></li>
+<li><a href="#25-credits-and-licence">25. Credits and licence</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</aside>
+  <article><h1 id="picamvision-user-manual">PiCamVision User Manual</h1>
+<p><strong>Version 1.0.0 · English</strong> · <a href="../th/">ภาษาไทย</a></p>
+<p>PiCamVision is a free camera app for Raspberry Pi cameras. It takes photos, records video and makes
+time-lapses with one tap, fully automatic or fully manual, without typing any command. It works with
+every camera the Raspberry Pi camera system (libcamera) can see, from Camera Module 1 to the HQ Camera.</p>
+<hr />
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-what-you-need">What you need</a></li>
+<li><a href="#2-connect-the-camera">Connect the camera</a></li>
+<li><a href="#3-install">Install</a></li>
+<li><a href="#4-start-the-app">Start the app</a></li>
+<li><a href="#5-the-screen">The screen</a></li>
+<li><a href="#6-taking-photos-in-auto">Taking photos in Auto</a></li>
+<li><a href="#7-manual-exposure">Manual exposure</a></li>
+<li><a href="#8-white-balance-colour">White balance (colour)</a></li>
+<li><a href="#9-focus">Focus</a></li>
+<li><a href="#10-picture-look-zoom-flip-hdr-and-tuning">Picture look, zoom, flip, HDR and tuning</a></li>
+<li><a href="#11-photo-files">Photo files</a></li>
+<li><a href="#12-video">Video</a></li>
+<li><a href="#13-time-lapse">Time-lapse</a></li>
+<li><a href="#14-where-files-go-names-json-and-csv">Where files go: names, JSON and CSV</a></li>
+<li><a href="#15-making-a-dataset-microscope-example">Making a dataset (microscope example)</a></li>
+<li><a href="#16-live-view-helpers">Live view helpers</a></li>
+<li><a href="#17-presets">Presets</a></li>
+<li><a href="#18-gallery">Gallery</a></li>
+<li><a href="#19-screens-touch-mouse-and-keyboard">Screens, touch, mouse and keyboard</a></li>
+<li><a href="#20-command-line-and-settings-file">Command line and settings file</a></li>
+<li><a href="#21-hardware-test-and-feedback">Hardware test and feedback</a></li>
+<li><a href="#22-troubleshooting">Troubleshooting</a></li>
+<li><a href="#23-update-and-uninstall">Update and uninstall</a></li>
+<li><a href="#24-glossary">Glossary</a></li>
+<li><a href="#25-credits-and-licence">Credits and licence</a></li>
+</ol>
+<hr />
+<h2 id="1-what-you-need">1. What you need</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi</td>
+<td>Pi 5 or Pi 4 recommended. Pi 3 and Zero 2 W work with smaller sizes.</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>Any Raspberry Pi camera or a third-party camera with a libcamera driver (table below).</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Pi 5, Zero and Compute Module IO boards use the 22-pin mini connector (Standard–Mini cable); Pi 4 and older use the 15-pin connector.</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Raspberry Pi OS Bookworm or newer, with the desktop.</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>Anything: 800×480 or 1024×600 touch screen, a monitor with mouse and keyboard, or both.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>A few GB free. Videos and RAW files are large.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supported cameras</strong></p>
+<table>
+<thead>
+<tr>
+<th>Camera</th>
+<th>Sensor</th>
+<th>Photo</th>
+<th>Video modes</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera Module 1 (legacy)</td>
+<td>OV5647</td>
+<td>5 MP</td>
+<td>up to 1080p</td>
+<td>fixed</td>
+</tr>
+<tr>
+<td>Camera Module 2 / NoIR</td>
+<td>IMX219 (IMX355 from Nov 2026)</td>
+<td>8 MP</td>
+<td>1080p47, 1640×1232p41, 640×480</td>
+<td>adjustable</td>
+</tr>
+<tr>
+<td>Camera Module 3 / Wide / NoIR</td>
+<td>IMX708</td>
+<td>12 MP</td>
+<td>2304×1296p56, 1536×864p120</td>
+<td><strong>autofocus</strong></td>
+</tr>
+<tr>
+<td>HQ Camera</td>
+<td>IMX477</td>
+<td>12.3 MP</td>
+<td>2028×1080p50, 2028×1520p40, 1332×990p120</td>
+<td>lens (C/CS, M12)</td>
+</tr>
+<tr>
+<td>Global Shutter Camera</td>
+<td>IMX296</td>
+<td>1.6 MP</td>
+<td>1456×1088p60</td>
+<td>lens (C/CS)</td>
+</tr>
+<tr>
+<td>AI Camera</td>
+<td>IMX500</td>
+<td>12.3 MP</td>
+<td>2028×1520p30</td>
+<td>adjustable</td>
+</tr>
+<tr>
+<td>Third-party</td>
+<td>IMX290, IMX327, IMX378, IMX519, Arducam 64MP, OV9281, ST VD55G1/VD56G3 …</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>The app reads the controls and sensor modes from the camera itself, so it shows only the settings your
+camera really has (for example, focus controls appear only on autofocus cameras).</p>
+<h2 id="2-connect-the-camera">2. Connect the camera</h2>
+<ol>
+<li>Shut down the Pi and unplug the power.</li>
+<li>Lift the connector latch, insert the ribbon cable with the contacts facing the contacts of the
+   connector, and press the latch down. On the camera board do the same.</li>
+<li><strong>Raspberry Pi 5</strong> has two camera connectors (CAM/DISP 0 and 1); either works. The app can switch
+   between two cameras (<em>Tools → Camera</em>).</li>
+<li>Power on. Official cameras are detected automatically.</li>
+<li>Check in a terminal (once): <code>rpicam-hello --list-cameras</code> – your camera must be listed.</li>
+</ol>
+<p><strong>Third-party cameras</strong> need a line in <code>/boot/firmware/config.txt</code>, for example <code>dtoverlay=imx290,clock-frequency=37125000</code>,
+plus <code>camera_auto_detect=0</code>. On boards with two connectors add <code>,cam0</code> for connector 0. Follow the
+camera maker's instructions, then check with <code>rpicam-hello --list-cameras</code>.</p>
+<h2 id="3-install">3. Install</h2>
+<p>Download <code>PiCamVision_v.1.0.0.zip</code> (or clone the GitHub repository), then in a terminal:</p>
+<pre><code class="language-bash">unzip PiCamVision_v.1.0.0.zip
+cd PiCamVision_v.1.0.0
+bash install.sh
+</code></pre>
+<p>The installer:</p>
+<ul>
+<li>installs the system packages <code>python3-picamera2 python3-pyqt5 python3-opencv python3-numpy python3-pil python3-av ffmpeg fonts-thai-tlwg</code> (asks for your password once),</li>
+<li>copies the app to <code>~/PiCamVision</code>,</li>
+<li>adds <strong>PiCamVision</strong> to the menu (Graphics / Sound &amp; Video) and, if you agree, to the desktop,</li>
+<li>lists the cameras it finds.</li>
+</ul>
+<p>Options: <code>--dir PATH</code> (install somewhere else), <code>--autostart</code> (start after login, good for a kiosk or
+lab station), <code>--yes</code> (no questions), <code>--no-apt</code> (skip system packages).</p>
+<p>Upgrading: run the new <code>install.sh</code> again. The old copy is kept in <code>~/PiCamVision.prev</code>; your settings
+and pictures are never touched.</p>
+<blockquote>
+<p><strong>Try it without a camera.</strong> On any Linux PC with Python 3, PyQt5, NumPy, Pillow and OpenCV:
+<code>python3 picamvision.py --demo</code> shows a simulated microscope picture with every control working.</p>
+</blockquote>
+<h2 id="4-start-the-app">4. Start the app</h2>
+<ul>
+<li>From the menu: <strong>PiCamVision</strong>.</li>
+<li>From a terminal: <code>~/PiCamVision/run.sh</code> (add <code>--demo</code>, <code>--lang th</code>, <code>--fullscreen</code>, <code>--camera 1</code>).</li>
+</ul>
+<p>If the camera is not found or is busy, a message explains what to check and offers <strong>Try again</strong> or
+<strong>Use demo camera</strong>. Only one program can use a camera at a time: close CiliaScope, <code>rpicam-hello</code> or any
+other camera program first.</p>
+<h2 id="5-the-screen">5. The screen</h2>
+<p><img alt="Screen tour" src="../../assets/img/tour_en.png" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Camera</td>
+<td>The camera in use (name · sensor · megapixels). Hidden on narrow screens.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>State</td>
+<td><strong>LIVE</strong>, <strong>● REC</strong> (recording), <strong>⏱ Time-lapse</strong>, <strong>DEMO</strong> (simulated camera).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>⚙</td>
+<td>Show or hide the settings panel (key <strong>H</strong>).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Language</td>
+<td>Switch between English and Thai.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>☰ Menu</td>
+<td>Gallery, open folder, full screen, picture only, reconnect camera, demo camera, reset, keyboard help, about, quit.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Live view</td>
+<td>The camera picture. Double-click/double-tap for picture only; mouse wheel zooms; right-click opens a quick menu.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Histogram</td>
+<td>Brightness distribution; a "too bright" warning appears when highlights clip.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Info line</td>
+<td>Shutter, ISO, colour temperature, lens position (AF cameras), frame rate, zoom.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Modes</td>
+<td><strong>Photo</strong>, <strong>Video</strong>, <strong>Time-lapse</strong> (keys <strong>1 2 3</strong>).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Last capture</td>
+<td>Thumbnail of the last file; tap to open the gallery (key <strong>G</strong>).</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Shutter</td>
+<td>Take a photo; start/stop recording; start/stop a time-lapse (<strong>Space</strong> or <strong>Enter</strong>).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Side button</td>
+<td>Photo: <strong>Focus</strong> (AF cameras) or <strong>Folder</strong> · Video: <strong>Snap</strong> (photo while recording) · Time-lapse: <strong>Folder</strong>.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Summary</td>
+<td>What the shutter will save: format, size, frame rate, estimated MB per minute, time-lapse length.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Tabs</td>
+<td><strong>Camera</strong> (exposure, colour, focus), <strong>Image</strong> (look, zoom, flip, tuning), <strong>Save</strong> (formats, names, folder), <strong>Tools</strong> (helpers, presets, screen size, camera info, about).</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Settings</td>
+<td>Scroll with a finger, the wheel or the scroll bar.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-taking-photos-in-auto">6. Taking photos in Auto</h2>
+<ol>
+<li>Choose <strong>Photo</strong>.</li>
+<li>Make sure <strong>Auto (recommended)</strong> is on (<em>Camera</em> tab). The camera chooses the exposure, the colour
+   balance and, on autofocus cameras, the focus.</li>
+<li>Press the shutter (or <strong>Space</strong>). The picture flashes and the thumbnail updates; a message shows the
+   file name.</li>
+</ol>
+<p>Photos are taken at full sensor resolution by default (for example 4056×3040 on the HQ Camera), even
+though the live view is smaller. Taking a full-resolution photo pauses the live view for a moment while
+the camera switches mode; this is normal.</p>
+<h2 id="7-manual-exposure">7. Manual exposure</h2>
+<p>Turn <strong>Auto</strong> off, then turn <strong>Auto exposure</strong> off. The sliders start at the values Auto was using, so
+the picture does not jump.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+<th>Tips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shutter speed</strong></td>
+<td>How long the sensor collects light (1/10000 s … the sensor maximum).</td>
+<td>Fast (1/500 s) freezes motion; slow lets in more light. Maximum depends on the camera: about 1 s (Camera Module 1), 11 s (Camera Module 2), 112 s (Camera Module 3), over 10 minutes (HQ Camera).</td>
+</tr>
+<tr>
+<td><strong>Gain (ISO)</strong></td>
+<td>Electronic amplification. 1.0× ≈ ISO 100.</td>
+<td>Higher gain = brighter but more noise. Prefer a longer shutter if the subject is still.</td>
+</tr>
+<tr>
+<td><strong>Brightness compensation (EV)</strong></td>
+<td>Only with Auto exposure: makes Auto aim brighter (+) or darker (−).</td>
+<td>+1 EV = twice as bright.</td>
+</tr>
+<tr>
+<td><strong>Metering</strong></td>
+<td>Where Auto measures: centre-weighted, spot (small centre area), matrix (whole picture).</td>
+<td>Spot is good for a small bright subject on a dark background.</td>
+</tr>
+<tr>
+<td><strong>Exposure mode</strong></td>
+<td>Normal, Short (prefers fast shutter for movement), Long (prefers long shutter in low light).</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Live view and long exposures.</strong> The live picture never waits more than 1 second per frame, so with a
+shutter longer than 1 s the preview is shown with 1 s while the photo uses your full value. A message
+"Capturing… (8 s)" is shown during long captures.</p>
+<p><strong>Video limit.</strong> In video the shutter cannot be longer than one frame (1/30 s at 30 fps); longer values
+are limited automatically and a hint says so.</p>
+<h3 id="lock-current-exposure-and-colour">Lock current exposure and colour</h3>
+<p><strong>Lock current exposure and colour</strong> (<em>Camera</em> tab, key <strong>L</strong>) copies what Auto is using now – shutter,
+gain, colour gains and lens position – into the manual settings and turns Auto off. Every following photo
+then has exactly the same exposure, colour and focus. Use it for datasets, comparisons and time-lapses
+where the light must not "pump".</p>
+<h2 id="8-white-balance-colour">8. White balance (colour)</h2>
+<p>White balance makes white things look white under different light.</p>
+<ul>
+<li><strong>Auto white balance</strong> with a <strong>Light source</strong> preset: Auto, Incandescent, Tungsten/halogen,
+  Fluorescent, Indoor, Daylight, Cloudy.</li>
+<li>Turn <strong>Auto white balance</strong> off to set <strong>Red gain</strong> and <strong>Blue gain</strong> yourself (typical values 1.2–3.0).
+  The sliders start at the values Auto was using.</li>
+</ul>
+<p>Tip for microscopes: point at an empty, evenly lit area, let Auto settle, then press <strong>Lock</strong>.</p>
+<h2 id="9-focus">9. Focus</h2>
+<p><strong>Autofocus cameras (Camera Module 3, Arducam 16/64 MP):</strong> the <em>Focus</em> section appears in the <em>Camera</em> tab.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus mode</td>
+<td><strong>Continuous</strong> (keeps focusing), <strong>Auto (once)</strong> (focuses when you press Focus or before each photo), <strong>Manual</strong> (you set the lens).</td>
+</tr>
+<tr>
+<td>Lens position</td>
+<td>In dioptres (1/metres): 0 = infinity, 1 = 1 m, 2 = 50 cm, 10 = 10 cm. Camera Module 3 Wide focuses down to about 5 cm.</td>
+</tr>
+<tr>
+<td>Focus range</td>
+<td>Normal, Macro (close), Full.</td>
+</tr>
+<tr>
+<td>Focus before each photo</td>
+<td>In Auto (once), runs a focus cycle before every photo.</td>
+</tr>
+<tr>
+<td>Focus now</td>
+<td>Runs one focus cycle (also the <strong>Focus</strong> side button and key <strong>F</strong>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cameras with a lens you turn by hand (HQ, Global Shutter, Camera Module 2):</strong> use the <strong>focus meter</strong> and
+<strong>focus peaking</strong> (<em>Tools</em> tab) while you turn the lens: the meter shows a bar that is fullest at the
+sharpest point; peaking paints sharp edges red. Both are shown on the screen only, never in saved files.</p>
+<h2 id="10-picture-look-zoom-flip-hdr-and-tuning">10. Picture look, zoom, flip, HDR and tuning</h2>
+<p><em>Image</em> tab:</p>
+<ul>
+<li><strong>Brightness, Contrast, Colour saturation, Sharpness.</strong> Saturation 0 gives black-and-white.
+  <strong>Reset picture look</strong> returns to neutral.</li>
+<li><strong>Noise reduction:</strong> Default (the camera chooses per mode), Off, Fast, High quality, Minimal.</li>
+<li><strong>HDR</strong> (Raspberry Pi 5 only, when offered): Off, Single exposure, Multi-exposure, Night.</li>
+<li><strong>Mirror left–right / Flip upside down:</strong> for cameras mounted sideways or upside down (the camera restarts).</li>
+<li><strong>Digital zoom (1–8×):</strong> crops the centre of the sensor; saved photos and videos are cropped the same way.
+  Also the mouse wheel on the picture, or <strong>+ / − / 0</strong>.</li>
+<li><strong>Colour tuning:</strong> alternative tuning files installed for your sensor, for example
+  <code>imx477_scientific.json</code> (HQ Camera, more accurate and less "pretty" colours – good for microscopy) or
+  <code>imx219_noir.json</code> (Camera Module 2 NoIR). The camera restarts with the new tuning.</li>
+</ul>
+<h2 id="11-photo-files">11. Photo files</h2>
+<p><em>Save → Photos</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JPEG</strong> (.jpg)</td>
+<td>Small files; quality 50–100 (default 93). Everyday photos.</td>
+</tr>
+<tr>
+<td><strong>PNG</strong> (.png)</td>
+<td>Lossless, larger. Good for datasets and measurements.</td>
+</tr>
+<tr>
+<td><strong>TIFF</strong> (.tif)</td>
+<td>Lossless, opens in image-analysis software (ImageJ/Fiji).</td>
+</tr>
+<tr>
+<td><strong>BMP</strong> (.bmp)</td>
+<td>Uncompressed, for old software.</td>
+</tr>
+<tr>
+<td><strong>DNG</strong> (.dng)</td>
+<td>RAW sensor data for editing (darktable, RawTherapee, Lightroom).</td>
+</tr>
+<tr>
+<td><strong>JPEG + DNG</strong></td>
+<td>Both at once.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resolution:</strong> Full sensor, Half (faster, smaller) or common sizes (3840×2160, 1920×1080, 1280×720, 640×480)
+that fit the sensor.</p>
+<h2 id="12-video">12. Video</h2>
+<p>Choose <strong>Video</strong>, then press the shutter to start and again to stop (<strong>Space</strong>). The <strong>Snap</strong> button saves a
+JPEG photo from the video stream while recording.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Codec</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MP4</strong> (.mp4)</td>
+<td>H.264</td>
+<td>Plays everywhere. Recommended.</td>
+</tr>
+<tr>
+<td><strong>MKV</strong> (.mkv)</td>
+<td>H.264</td>
+<td>Robust if power is lost while recording.</td>
+</tr>
+<tr>
+<td><strong>Raw H.264</strong> (.h264)</td>
+<td>H.264</td>
+<td>Stream without a container; some players play it at the wrong speed.</td>
+</tr>
+<tr>
+<td><strong>AVI</strong> (.avi)</td>
+<td>MJPEG</td>
+<td>Every frame is a JPEG: easy frame-by-frame analysis, large files.</td>
+</tr>
+<tr>
+<td><strong>MKV</strong> (.mkv)</td>
+<td>MJPEG</td>
+<td>Same as AVI in a robust container.</td>
+</tr>
+<tr>
+<td><strong>Raw MJPEG</strong> (.mjpeg)</td>
+<td>MJPEG</td>
+<td>Stream without a container.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Resolution:</strong> H.264 up to 1920×1080. MJPEG can record larger sizes (for example 2028×1520 on the HQ Camera).</li>
+<li><strong>Frame rate:</strong> only rates the sensor can deliver at that size are offered (for example 120 fps at 1332×990 on the HQ Camera, 1536×864 on Camera Module 3).</li>
+<li><strong>Quality / bit rate:</strong> quality from Very low to Very high, or a fixed bit rate (2–40 Mbit/s) that overrides the quality. The summary line estimates MB per minute.</li>
+<li><strong>Stop recording after:</strong> 10 s … 1 h, or no limit.</li>
+<li><strong>Raspberry Pi 5</strong> has no hardware H.264 encoder; the app encodes in software, which is smooth up to
+  1080p30. Use MJPEG for higher resolutions or frame rates. Pi 4 uses its hardware encoder.</li>
+<li>Recording stops (with a message) if free space falls below 300 MB.</li>
+</ul>
+<h2 id="13-time-lapse">13. Time-lapse</h2>
+<p>Choose <strong>Time-lapse</strong> and set in <em>Save → Time-lapse</em>:</p>
+<ul>
+<li><strong>Interval between photos:</strong> 1 s … 1 h.</li>
+<li><strong>Number of photos:</strong> 5 … 10 000, or <em>until stopped</em>.</li>
+<li><strong>File type:</strong> any photo format.</li>
+<li><strong>Make a video when finished:</strong> joins the photos into an MP4 at 5–30 fps.</li>
+</ul>
+<p>Press the shutter to start; the screen shows the count and the time to the next photo. Press again to stop
+early. Photos go into a folder <code>timelapse_YYYYmmdd_HHMMSS</code> inside the day folder.
+Tip: press <strong>Lock</strong> first so the brightness does not change between photos.</p>
+<h2 id="14-where-files-go-names-json-and-csv">14. Where files go: names, JSON and CSV</h2>
+<ul>
+<li><strong>Folder:</strong> <code>~/PiCamVision_data/YYYY-MM-DD/</code> (a new folder every day; can be turned off). Change it with
+  <em>Save → Change folder…</em>; <strong>Open folder</strong> opens it in the file manager.</li>
+<li><strong>Names:</strong> <code>PREFIX_SAMPLE_YYYYmmdd_HHMMSS_0001.ext</code>. <em>Photo name starts with</em> (default IMG),
+  <em>Video name starts with</em> (default VID), <em>Sample / label</em> (optional, for example <code>paramecium_A1</code>). The
+  counter continues from the highest number in the folder, so names never repeat. Time-lapse photos start with TL.</li>
+<li><strong>JSON sidecar</strong> (<code>same_name.json</code>, on by default): app version, time, camera model and sensor, size,
+  sample and note, all settings, the controls sent to the camera and the camera's metadata for that frame:</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;app&quot;: &quot;PiCamVision&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;kind&quot;: &quot;photo&quot;,
+  &quot;files&quot;: [&quot;IMG_paramecium_A1_20261218_101530_0007.png&quot;],
+  &quot;camera&quot;: {&quot;model&quot;: &quot;imx477&quot;, &quot;name&quot;: &quot;HQ Camera&quot;, &quot;sensor_size&quot;: [4056, 3040], &quot;tuning&quot;: &quot;imx477_scientific.json&quot;},
+  &quot;sample&quot;: &quot;paramecium_A1&quot;, &quot;note&quot;: &quot;10x objective, 25 °C&quot;,
+  &quot;metadata&quot;: {&quot;ExposureTime&quot;: 9992, &quot;AnalogueGain&quot;: 1.0, &quot;ColourGains&quot;: [2.1, 1.7],
+               &quot;ColourTemperature&quot;: 5100, &quot;Lux&quot;: 310.2, &quot;SensorTemperature&quot;: 41.0}
+}
+</code></pre>
+<ul>
+<li><strong>captures.csv</strong> (one per folder, on by default): one row per capture with time, file, kind, format, size,
+  camera, sample, note, exposure, gain, colour gains, colour temperature, lens position and Auto on/off.
+  Open it in a spreadsheet.</li>
+</ul>
+<h2 id="15-making-a-dataset-microscope-example">15. Making a dataset (microscope example)</h2>
+<p>A typical session with an HQ Camera on a microscope (also useful for CiliaScope training data):</p>
+<ol>
+<li>Close CiliaScope (one program per camera), start PiCamVision.</li>
+<li><em>Image → Colour tuning → Scientific</em> (if installed).</li>
+<li>Focus with the microscope, using <strong>focus meter</strong> / <strong>focus peaking</strong> to help.</li>
+<li>Let Auto settle on a typical field, then press <strong>Lock current exposure and colour</strong>.</li>
+<li><em>Save → Photos</em>: <strong>PNG</strong> or <strong>TIFF</strong>, Full resolution.</li>
+<li>Fill <strong>Sample / label</strong> (for example <code>paramecium_A1</code>) and <strong>Note</strong> (objective, temperature, culture).</li>
+<li>Take photos (Space); for motion, record <strong>AVI (MJPEG)</strong> or <strong>MP4</strong> clips, or use <strong>Time-lapse</strong>.</li>
+<li>Save these settings as a <strong>preset</strong> (for example <em>10× objective</em>) for next time.</li>
+</ol>
+<p>Every file then has identical exposure and colour, and its JSON records exactly how it was taken.</p>
+<h2 id="16-live-view-helpers">16. Live view helpers</h2>
+<p><em>Tools → Live view helpers</em> (screen only, never saved):</p>
+<ul>
+<li><strong>Guide lines:</strong> rule of thirds, fine grid, centre cross.</li>
+<li><strong>Histogram:</strong> red, green, blue and brightness; warns when highlights clip.</li>
+<li><strong>Focus meter:</strong> sharpness of the centre of the picture, with the best value seen so far.</li>
+<li><strong>Focus peaking:</strong> sharp edges painted red.</li>
+<li><strong>Info line:</strong> shutter, ISO, colour temperature, focus, fps, zoom.</li>
+</ul>
+<p>The right-click menu on the picture toggles these quickly.</p>
+<h2 id="17-presets">17. Presets</h2>
+<p><em>Tools → Presets</em> stores all camera, picture and file-type settings under a name:
+<strong>Save…</strong> (type a name), <strong>Load</strong>, <strong>Delete</strong>. Folder, language and screen size are not part of a preset.</p>
+<h2 id="18-gallery">18. Gallery</h2>
+<p>Tap the thumbnail (or <strong>G</strong>, or <em>☰ → Gallery</em>) to see the files of the current folder, newest first,
+including time-lapse videos. Select a file for a large preview; <strong>Open</strong> opens it in the system viewer or
+video player; <strong>Delete</strong> removes it (and its JSON); <strong>Open folder</strong> opens the file manager.</p>
+<p><img alt="Gallery" src="../../assets/img/gallery_en.png" /></p>
+<h2 id="19-screens-touch-mouse-and-keyboard">19. Screens, touch, mouse and keyboard</h2>
+<p><strong>Any screen size.</strong> The window adapts from 800×480 touch screens to 4K monitors.
+<em>Tools → Screen → Text and button size</em>: <strong>Auto</strong> (chosen from your screen size) or 85 %, 100 %, 115 %, 130 %, 150 %.
+On a tall (portrait) screen the settings move below the picture. ⚙ (or <strong>H</strong>) hides the settings;
+double-click the picture to see the picture only; <strong>F11</strong> for full screen; <strong>Esc</strong> brings everything back.</p>
+<table>
+<thead>
+<tr>
+<th>800×480 touch screen</th>
+<th>Portrait screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="800x480" src="../../assets/img/screen_800x480.png" /></td>
+<td><img alt="portrait" src="../../assets/img/screen_portrait.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Touch:</strong> tap buttons, drag sliders, scroll lists with a finger, double-tap the picture.</p>
+<p><strong>Mouse:</strong> hover a button for a tip; the wheel over the picture zooms; right-click the picture for the quick
+menu. The wheel moves a slider or list only after you click it, so scrolling the settings never changes a
+value by accident. Clicked sliders also move with the arrow keys.</p>
+<p><strong>Keyboard shortcuts</strong> (also <em>☰ → Keyboard and mouse</em>, or <strong>F1</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space / Enter</td>
+<td>Take photo / start-stop recording or time-lapse</td>
+</tr>
+<tr>
+<td>1 · 2 · 3</td>
+<td>Photo · Video · Time-lapse</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Focus now (autofocus cameras)</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Auto on / off</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Lock exposure and colour</td>
+</tr>
+<tr>
+<td>+ / − / 0</td>
+<td>Zoom in / out / back to 1×</td>
+</tr>
+<tr>
+<td>G / O</td>
+<td>Gallery / open folder</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Show / hide settings</td>
+</tr>
+<tr>
+<td>F11 / Esc</td>
+<td>Full screen / back</td>
+</tr>
+<tr>
+<td>F1 or ?</td>
+<td>Shortcut list</td>
+</tr>
+<tr>
+<td>Ctrl+Q</td>
+<td>Quit</td>
+</tr>
+</tbody>
+</table>
+<p>Shortcuts are ignored while you type in a text box (file names, sample, note).</p>
+<h2 id="20-command-line-and-settings-file">20. Command line and settings file</h2>
+<pre><code class="language-text">picamvision.py [--demo] [--camera N] [--lang en|th] [--fullscreen] [--window] [--reset]
+               [--list-cameras] [--verbose] [--version]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--demo</code></td>
+<td>Simulated camera (no hardware).</td>
+</tr>
+<tr>
+<td><code>--camera N</code></td>
+<td>Camera number (0 or 1 on a Pi 5).</td>
+</tr>
+<tr>
+<td><code>--lang en\|th</code></td>
+<td>Interface language.</td>
+</tr>
+<tr>
+<td><code>--fullscreen</code> / <code>--window</code></td>
+<td>Start full screen / in a normal window.</td>
+</tr>
+<tr>
+<td><code>--reset</code></td>
+<td>Start with default settings.</td>
+</tr>
+<tr>
+<td><code>--list-cameras</code></td>
+<td>Print the cameras found and exit.</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>Print the log in the terminal.</td>
+</tr>
+</tbody>
+</table>
+<p>Files: settings <code>~/.config/picamvision.json</code> (presets included), log <code>~/.picamvision.log</code>, pictures
+<code>~/PiCamVision_data/</code>. <em>☰ → Reset all settings</em> restores the defaults (presets and folder are kept).</p>
+<h2 id="21-hardware-test-and-feedback">21. Hardware test and feedback</h2>
+<p>The repository contains a test that checks the app with your real camera and writes a report you can send
+back so the app can be improved:</p>
+<pre><code class="language-bash">cd ~/PiCamVision            # or the cloned repository
+python3 tools/pcv_hwtest.py --gui --ask
+</code></pre>
+<p>It checks: system and packages, camera detection, live-view speed, manual shutter/gain/white balance
+reaching the sensor, image controls, zoom, HDR, autofocus and lens positions, photos in every format and
+resolution (files opened and measured), a 1 s exposure, alternative tunings, every video format (frames,
+size and frame rate measured with ffprobe), the app's own photo/JSON/CSV, video and time-lapse flow,
+and – with <code>--gui</code> – the app window itself. <code>--ask</code> asks a few questions about your experience.</p>
+<p>Options: <code>--quick</code> (1–2 min), <code>--full</code> (adds a 10 s exposure and a 60 s stress test), <code>--camera N</code>, <code>--keep</code>
+(keep test videos). Close other camera programs first and run it from the Pi desktop for <code>--gui</code>.</p>
+<p>Result: <code>~/PiCamVision_hwtest_&lt;date&gt;/report.md</code> (readable summary) and
+<code>picamvision_hwtest_&lt;host&gt;_&lt;date&gt;.tar.gz</code> (small archive with the report, the log and reduced sample photos).
+Send the archive, or open a GitHub issue with the <strong>Hardware test report</strong> template and attach it.</p>
+<h2 id="22-troubleshooting">22. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"No camera found"</td>
+<td>Power off, reseat the cable (contacts to contacts, latch closed, correct port), check <code>rpicam-hello --list-cameras</code>. Third-party cameras need their <code>dtoverlay</code>.</td>
+</tr>
+<tr>
+<td>"Camera is busy"</td>
+<td>Another program uses the camera: close CiliaScope, <code>rpicam-*</code>, browser camera pages, then <strong>Try again</strong>.</td>
+</tr>
+<tr>
+<td>The window does not open (Qt "xcb" plugin error)</td>
+<td>OpenCV from pip ships its own Qt. Remove it: <code>pip uninstall opencv-python</code> and use <code>sudo apt install python3-opencv</code>.</td>
+</tr>
+<tr>
+<td>Video formats missing</td>
+<td>Install <code>python3-av</code> and <code>ffmpeg</code> (the installer does this).</td>
+</tr>
+<tr>
+<td>Live view slow</td>
+<td>Use a Pi 4/5, close other programs, turn off focus peaking, check the temperature (<em>report</em> of the hardware test).</td>
+</tr>
+<tr>
+<td>Video drops frames on Pi 5</td>
+<td>Use 1080p30 or lower for H.264, or MJPEG. Use a fast SD card or SSD.</td>
+</tr>
+<tr>
+<td>Photo too dark / bright in manual</td>
+<td>Change shutter first, then gain. Watch the histogram.</td>
+</tr>
+<tr>
+<td>Colours wrong under the microscope lamp</td>
+<td>Use a white-balance preset or manual gains, or Scientific tuning, then <strong>Lock</strong>.</td>
+</tr>
+<tr>
+<td>Thai text shows boxes</td>
+<td><code>sudo apt install fonts-thai-tlwg</code></td>
+</tr>
+<tr>
+<td>Settings got strange</td>
+<td><em>☰ → Reset all settings</em>, or start with <code>--reset</code>.</td>
+</tr>
+<tr>
+<td>Something else</td>
+<td>Run the hardware test and send the archive; the log is in <code>~/.picamvision.log</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="23-update-and-uninstall">23. Update and uninstall</h2>
+<ul>
+<li><strong>Update:</strong> download the new version and run its <code>install.sh</code>; the previous version stays in <code>~/PiCamVision.prev</code>.</li>
+<li><strong>Uninstall:</strong> <code>bash ~/PiCamVision/uninstall.sh</code> removes the app and its menu entries. Pictures in
+  <code>~/PiCamVision_data</code> are never deleted; add <code>--purge-settings</code> to remove the settings file too.</li>
+</ul>
+<h2 id="24-glossary">24. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exposure / shutter</td>
+<td>How long the sensor collects light for one picture.</td>
+</tr>
+<tr>
+<td>Gain / ISO</td>
+<td>Amplification of the sensor signal; more gain = brighter and noisier.</td>
+</tr>
+<tr>
+<td>EV</td>
+<td>Exposure value; +1 EV doubles the brightness Auto aims for.</td>
+</tr>
+<tr>
+<td>White balance</td>
+<td>Correction so that white looks white under the current light.</td>
+</tr>
+<tr>
+<td>Dioptre</td>
+<td>1 / distance in metres; the lens position unit of autofocus cameras.</td>
+</tr>
+<tr>
+<td>RAW / DNG</td>
+<td>Unprocessed sensor data; maximum editing freedom.</td>
+</tr>
+<tr>
+<td>H.264 / MJPEG</td>
+<td>Video compression: H.264 small files, MJPEG every frame a JPEG.</td>
+</tr>
+<tr>
+<td>Sensor mode</td>
+<td>A size/frame-rate combination the sensor can read out; some modes crop the field of view.</td>
+</tr>
+<tr>
+<td>Tuning file</td>
+<td>Camera calibration used by libcamera for colour, noise and lens shading.</td>
+</tr>
+<tr>
+<td>Sidecar</td>
+<td>A small file next to a photo that describes it (here JSON).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="25-credits-and-licence">25. Credits and licence</h2>
+<p>Engineered by Natthakorn Kasamsumran, Ph.D. | Department of Electrical Engineering, Faculty of Engineering,
+Chulalongkorn University · by NKR ESID CUEE.</p>
+<p>Built on Picamera2 and libcamera by Raspberry Pi. Ideas from RPiCamGUI (Gordon999), raspiCam (Lillifee) and
+RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) – all MIT licensed; no code was copied.</p>
+<p>MIT License – free to use, copy, modify and share. Raspberry Pi is a trademark of Raspberry Pi Ltd.
+PiCamVision is not affiliated with or endorsed by Raspberry Pi Ltd.</p></article>
+</div>
+<footer><div class="wrap">PiCamVision 1.0.0 · © 2026 Dr. Natthakorn Kasamsumran (NKR), ESID Research Laboratory,
+Chulalongkorn University · MIT · <a href="https://github.com/myelosoft/PiCamVision/edit/main/docs/manual/MANUAL_EN.md">Edit this page</a></div></footer>
+</body>
+</html>
