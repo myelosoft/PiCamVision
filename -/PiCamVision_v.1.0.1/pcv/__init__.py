@@ -1,1 +1,0 @@
-"""PiCamVision package."""

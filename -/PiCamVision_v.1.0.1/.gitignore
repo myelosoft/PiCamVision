@@ -1,8 +1,0 @@
-__pycache__/
-*.pyc
-*.log
-/PiCamVision_data/
-/PiCamVision_hwtest_*/
-picamvision_hwtest_*.tar.gz
-.venv/
-.DS_Store
