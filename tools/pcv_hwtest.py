@@ -27,7 +27,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-HWTEST_VERSION = "1.0"
+HWTEST_VERSION = "1.1"
 
 PASS, WARN, FAIL, SKIP, INFO = "PASS", "WARN", "FAIL", "SKIP", "INFO"
 
@@ -199,6 +199,14 @@ class CamTests:
         self.log_lines = []
 
     def R(self, tid, name, fn, *a, **kw):
+        if tid != "C1" and (self.b is None or self.b.picam2 is None):   # an earlier test lost the camera
+            try:
+                from pcv.backend_picam2 import Picam2Backend
+                self.b = Picam2Backend(log=self.blog)
+                self.caps = self.b.open(self.num, "")
+                self.b.configure("photo", self.cfg)
+            except Exception as e:
+                return self.rep.add(self.num, tid, name, FAIL, f"camera could not be reopened: {e}")
         return self.rep.run(self.num, tid, name, fn, *a, **kw)
 
     def blog(self, m):
@@ -412,7 +420,8 @@ class CamTests:
         from pcv.controls import build_controls
         from pcv.worker import still_size
         lo, hi, _ = self.caps.controls.get("ExposureTime", (0, 1_000_000, 0))
-        exp = int(min(secs * 1e6, hi or secs * 1e6))
+        want = int(secs * 1e6)
+        exp = int(min(want, hi or want))
         c = dict(self.cfg, auto=False, ae_auto=False, shutter_us=exp, gain=1.0)
         t0 = time.time()
         files, md, real = self.b.capture_still(os.path.join(self.dir, f"long_{secs}s"), "jpg", c,
@@ -421,6 +430,8 @@ class CamTests:
         got = md.get("ExposureTime", 0)
         ok = abs(got - exp) <= 0.05 * exp
         self.b.set_controls(build_controls(dict(self.cfg, auto=True), self.caps, "photo"))
+        if ok and exp < 0.95 * want:
+            return WARN, f"the camera reports a maximum of {exp / 1e6:.2f} s (wanted {secs} s)", {"max": hi, "got": got}
         return (PASS if ok else FAIL), f"asked {exp / 1e6:.2f} s, got {got / 1e6:.2f} s, capture took {dt:.1f} s", \
             {"asked": exp, "got": got, "elapsed": dt}
 
@@ -431,14 +442,15 @@ class CamTests:
         from pcv.controls import build_controls
         from pcv.worker import still_size
         res = {}
+        look = {"default": self.frames(20)}
         self.b.close()
         for fn, label in self.caps.tunings:
             b = Picam2Backend(log=self.blog)
             try:
                 caps = b.open(self.num, fn)
                 b.configure("photo", self.cfg)
-                for _ in range(10):
-                    b.read()
+                for _ in range(20):
+                    _, look[fn] = b.read()
                 files, md, real = b.capture_still(os.path.join(self.dir, "tuning_" + fn.replace(".json", "")), "jpg",
                                                   self.cfg, build_controls(self.cfg, caps, "photo", for_still=True),
                                                   still_size(dict(self.cfg, photo_size="half"), caps))
@@ -451,8 +463,56 @@ class CamTests:
         self.b = Picam2Backend(log=self.blog)
         self.caps = self.b.open(self.num, "")
         self.b.configure("photo", self.cfg)
-        bad = [k for k, v in res.items() if not v.startswith("ok")]
-        return (FAIL if bad else PASS), "; ".join(f"{k}: {v}" for k, v in res.items()), res
+        bad = [k for k, v in res.items() if not v.startswith("ok") or "NOT loaded" in v]
+        res["look"] = {k: {x: m.get(x) for x in ("ColourGains", "ColourTemperature", "ColourCorrectionMatrix")}
+                       for k, m in look.items()}
+        return (FAIL if bad else PASS), "; ".join(f"{k}: {v}" for k, v in res.items() if k != "look"), res
+
+    def t_live_vs_saved(self):
+        """Colour of the live view just before a photo, of the photo, and just after it."""
+        import numpy as np
+        from PIL import Image
+        from pcv.controls import build_controls
+        from pcv.worker import still_size
+
+        def mean(a):
+            return [round(float(a[..., i].mean()), 1) for i in range(3)]
+        for _ in range(60):
+            a, md0 = self.b.read()
+        res = {"before": mean(a), "gains_before": md0.get("ColourGains")}
+        files, md, _ = self.b.capture_still(os.path.join(self.dir, "colour"), "png", self.cfg,
+                                            build_controls(self.cfg, self.caps, "photo", for_still=True),
+                                            still_size(dict(self.cfg, photo_size="half"), self.caps))
+        with Image.open(files[0]) as im:
+            res["photo"] = mean(np.asarray(im.convert("RGB")))
+        res["gains_photo"] = md.get("ColourGains")
+        res["after"], res["gains_after"] = [], []
+        for i in range(90):
+            a, m = self.b.read()
+            if i % 15 == 0:
+                res["after"].append(mean(a))
+                res["gains_after"].append(m.get("ColourGains"))
+        off = max(abs(x - y) for x, y in zip(res["before"], res["photo"]))
+        drift = max(abs(x - y) for x, y in zip(res["before"], res["after"][0]))
+        return (WARN if off > 20 or drift > 20 else PASS), \
+            f"live {res['before']}, photo {res['photo']}, live again {res['after'][0]} -> {res['after'][-1]}", res
+
+    def t_video_colours(self):
+        """The live view must show the same colours in photo and video mode (red/blue not swapped)."""
+        self.b.configure("photo", self.cfg)
+        for _ in range(25):
+            a, _md = self.b.read()
+        self.b.configure("video", dict(self.cfg, mode="video"))
+        for _ in range(25):
+            v, _md = self.b.read()
+        p = [round(float(a[..., i].mean()), 1) for i in range(3)]
+        q = [round(float(v[..., i].mean()), 1) for i in range(3)]
+        dp, dq = p[0] - p[2], q[0] - q[2]
+        swapped = abs(dp) > 12 and dp * dq < 0
+        det = f"mean RGB photo {p}, video {q}"
+        if abs(dp) <= 12:
+            return INFO, det + " (scene too neutral to judge; point at something coloured)", {"photo": p, "video": q}
+        return (FAIL if swapped else PASS), det + (" – red and blue look swapped" if swapped else ""), {"photo": p, "video": q}
 
     def _video_plan(self):
         from pcv.formats import VIDEO_FORMATS, max_fps_for, size_text, video_sizes_for
@@ -663,6 +723,8 @@ class CamTests:
                 self.R("C13", "Long exposure 10 s", self.t_long_exposure, 10)
             if not a.quick:
                 self.R("C14", "Alternative tuning files", self.t_tunings)
+            self.R("C15", "Live colours vs saved photo", self.t_live_vs_saved)
+            self.R("V0", "Live colours: photo mode vs video mode", self.t_video_colours)
             for i, (vf, size, fps) in enumerate(self._video_plan()):
                 self.R(f"V{i + 1}", f"Video {vf} {size} @ {fps} fps", self.t_video, vf, size, fps, snapshot=(i == 0))
             self.b.configure("photo", self.cfg)
@@ -813,7 +875,11 @@ def main():
         nums = [n for n in nums if str(n) == str(args.camera)]
     for n in nums:
         print(f"\n=== Camera {n} ===")
-        CamTests(rep, n, args, out).run()
+        try:
+            CamTests(rep, n, args, out).run()
+        except Exception as e:      # always finish and write the report
+            rep.add(n, "ERR", "Test script stopped early", FAIL, f"{type(e).__name__}: {e}",
+                    {"traceback": traceback.format_exc()[-3000:]})
     if args.gui:
         print("\n=== App window ===")
         gui_test(rep, out, fake=args.fake)

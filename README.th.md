@@ -7,7 +7,7 @@
 
 <p align="center">
 <a href="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml"><img alt="Host tests" src="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml/badge.svg"></a>
-<a href="CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.0-2EA8FF"></a>
+<a href="CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.1-2EA8FF"></a>
 <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 <a href="https://www.raspberrypi.com/documentation/accessories/camera.html"><img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-5%20%C2%B7%204%20%C2%B7%203%20%C2%B7%20Zero%202%20W-C51A4A?logo=raspberrypi&logoColor=white"></a>
 <a href="https://github.com/raspberrypi/picamera2"><img alt="Picamera2" src="https://img.shields.io/badge/Picamera2-libcamera-1a1a2e"></a>
@@ -36,6 +36,7 @@ PiCamVision เป็นแอพเดสก์ท็อปสำหรับ�
   การวัดแสง, สมดุลแสงขาว, โฟกัสอัตโนมัติ/ตำแหน่งเลนส์, คอนทราสต์, ความอิ่มสี, ความคมชัด, ลดสัญญาณรบกวน, HDR (Pi 5),
   กลับภาพ, ซูมดิจิทัล, ไฟล์ปรับจูนอื่น (HQ *scientific*, NoIR)
 - **ล็อกค่าแสงและสีตอนนี้** – ทุกภาพใน dataset ได้ค่ากล้องเท่ากัน
+- **ปรับพื้นหลังให้สม่ำเสมอ (ไม่บังคับ)** – แก้ขอบภาพมืดหรืออมสีจากกล้องจุลทรรศน์ ปิดไว้เป็นค่าเริ่มต้น
 - **ภาพนิ่ง:** JPEG, PNG, TIFF, BMP, DNG (RAW), JPEG + DNG · **วิดีโอ:** MP4/MKV (H.264), H.264 ดิบ,
   AVI/MKV (MJPEG), MJPEG ดิบ · **ไทม์แลปส์** พร้อมสร้าง MP4 อัตโนมัติ
 - **ไฟล์พร้อมทำ dataset:** ชื่อไฟล์ `PREFIX_SAMPLE_วันที่_เวลา_0001`, ไฟล์ JSON คู่ทุกภาพเก็บค่ากล้องและ metadata

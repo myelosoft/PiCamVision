@@ -22,6 +22,8 @@ jobs:
         run: python -m pyflakes pcv picamvision.py tools || true
       - name: Picamera2 backend (fake camera, 5 sensors x Pi 4 / Pi 5)
         run: QT_QPA_PLATFORM=offscreen python tests/backend_fake_test.py
+      - name: Background correction
+        run: python tests/flatfield_test.py
       - name: App with the demo camera (1024x600, EN/TH, every format)
         run: xvfb-run -a -s "-screen 0 1024x600x24" python tests/ui_smoke.py /tmp/shots
       - name: App on the fake camera (real backend path)

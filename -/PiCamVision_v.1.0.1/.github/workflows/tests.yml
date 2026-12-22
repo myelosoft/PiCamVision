@@ -1,0 +1,43 @@
+name: Host tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb ffmpeg fonts-thai-tlwg libegl1 libxkbcommon-x11-0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxcb-xfixes0 \
+            libxcb-shape0 libxcb-cursor0
+      - name: Python packages
+        run: pip install PyQt5 numpy pillow opencv-python-headless "markdown==3.11" pyflakes
+      - name: Lint
+        run: python -m pyflakes pcv picamvision.py tools || true
+      - name: Picamera2 backend (fake camera, 5 sensors x Pi 4 / Pi 5)
+        run: QT_QPA_PLATFORM=offscreen python tests/backend_fake_test.py
+      - name: Background correction
+        run: python tests/flatfield_test.py
+      - name: App with the demo camera (1024x600, EN/TH, every format)
+        run: xvfb-run -a -s "-screen 0 1024x600x24" python tests/ui_smoke.py /tmp/shots
+      - name: App on the fake camera (real backend path)
+        run: PCV_FAKE=1 FAKECAM_SENSOR=imx708 xvfb-run -a -s "-screen 0 1024x600x24" python tests/ui_smoke.py /tmp/shots_fake
+      - name: Screen sizes, keyboard and mouse
+        run: xvfb-run -a -s "-screen 0 1920x1280x24" python tests/screens_test.py /tmp/screens
+      - name: Hardware test script (fake camera)
+        run: QT_QPA_PLATFORM=offscreen FAKECAM_SENSOR=imx477 python tools/pcv_hwtest.py --fake --quick --out /tmp/hwtest
+      - name: Manual pages are up to date
+        run: |
+          python tools/build_site.py
+          git diff --exit-code docs/manual || (echo "Run tools/build_site.py and commit docs/manual" && exit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: /tmp/shots*

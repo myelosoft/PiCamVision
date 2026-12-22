@@ -87,3 +87,13 @@ def tuning_files(model, platform=None):
             suffix = fn[len(base) + 1:-5]
             found.setdefault(fn, TUNING_LABELS.get(suffix, suffix.replace("_", " ").capitalize()))
     return sorted(found.items())
+
+
+def tuning_path(file_name, platform=None):
+    """Full path of an installed tuning file, or None."""
+    sub = {"pi5": "pisp", "pi4": "vc4"}.get(platform)
+    for d in [d for d in TUNING_DIRS if not sub or d.endswith(sub)] or TUNING_DIRS:
+        p = os.path.join(d, os.path.basename(file_name or ""))
+        if file_name and os.path.isfile(p):
+            return p
+    return None

@@ -8,7 +8,7 @@ libcamera with ExposureTimeMode / AnalogueGainMode).
 """
 
 PREVIEW_MAX_EXPOSURE_US = 1_000_000      # live view never waits longer than 1 s per frame
-PHOTO_PREVIEW_FD = (100, 83333)          # live view in photo mode: 12 fps or faster
+PHOTO_PREVIEW_FD = (33333, 83333)        # live view in photo mode: 12-30 fps (more only costs CPU)
 
 AWB_MODES = ["Auto", "Incandescent", "Tungsten", "Fluorescent", "Indoor", "Daylight", "Cloudy"]
 METERING = ["Centre-weighted", "Spot", "Matrix"]

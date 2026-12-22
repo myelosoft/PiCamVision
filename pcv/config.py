@@ -40,6 +40,7 @@ DEFAULTS = {
     "sharpness": 1.0,
     "denoise": -1,                   # -1 default for the mode, 0 off, 1 fast, 2 high quality, 3 minimal
     "hdr": 0,
+    "flat_field": False,             # even out the background (needs a reference picture)
     "hflip": False,
     "vflip": False,
     "zoom": 1.0,

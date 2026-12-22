@@ -72,9 +72,10 @@ class CompletedRequest:
             return np.full((h, w, 4), 128, np.uint8)
         if fmt == "YUV420":
             stride = (w + 63) // 64 * 64
-            a = np.full((h * 3 // 2, stride), 128, np.uint8)
-            a[:h, :w] = 160
-            return a
+            import cv2   # same colour as the RGB stream, so swapped U/V planes are noticed
+            rgb = np.zeros((h, stride, 3), np.uint8)
+            rgb[...] = (180, 160, 200)
+            return cv2.cvtColor(rgb, cv2.COLOR_RGB2YUV_I420)
         raise RuntimeError(f"fake: make_array of format {fmt}")
 
     def save(self, name, file_output, format=None, exif_data=None):
@@ -107,12 +108,22 @@ class CompletedRequest:
         self.released = True
 
 
+class _CameraManager:
+    def __init__(self):
+        self.cameras, self._cms = {}, None
+
+
 class Picamera2:
-    _instances = 0
+    _cm = _CameraManager()
 
     @staticmethod
     def global_camera_info():
         if os.environ.get("FAKECAM_NONE"):
+            return []
+        if Picamera2._cm._cms is None:      # libcamera reads the tuning file when it lists the cameras
+            t = os.environ.get("LIBCAMERA_RPI_TUNING_FILE")
+            Picamera2._cm._cms = {"tuning": t, "ok": t is None or os.path.exists(t)}
+        if not Picamera2._cm._cms["ok"]:
             return []
         cams = [{"Model": _sensor(), "Location": 2, "Rotation": 180, "Id": "/base/axi/pcie@120000/rp1/i2c@88000/imx@1a", "Num": 0}]
         if os.environ.get("FAKECAM_TWO"):
@@ -129,23 +140,35 @@ class Picamera2:
             raise RuntimeError("Failed to acquire camera: Device or resource busy")
         self.camera_num = camera_num
         self.tuning = tuning
+        if tuning is None:
+            os.environ.pop("LIBCAMERA_RPI_TUNING_FILE", None)
+        elif isinstance(tuning, str):
+            os.environ["LIBCAMERA_RPI_TUNING_FILE"] = tuning
+        else:
+            os.environ["LIBCAMERA_RPI_TUNING_FILE"] = "/tmp/deleted-after-init"   # as the real library does
+        if not self.global_camera_info():
+            raise RuntimeError("no camera")
+        self.active_tuning = Picamera2._cm._cms["tuning"]
+        Picamera2._cm.cameras[camera_num] = self
         self.s = SENSORS[_sensor()]
         self.started = False
         self.camera_config = None
         self.options = {}
+        self.helpers = self
         self._ctrl = {}
         self._encoders = set()
         self.sensor_resolution = self.s["pixel"]
         CALLS.append(("open", camera_num, tuning))
         pi5 = get_platform() == Platform.PISP
         c = {
-            "AeEnable": (False, True, None), "ExposureTime": (self.s["exp"][0], self.s["exp"][1], None),
-            "AnalogueGain": (self.s["gain"][0], self.s["gain"][1], None),
+            # placeholders until the first configure, exactly as libcamera reports them
+            "AeEnable": (False, True, None), "ExposureTime": (1, 66666, 20000),
+            "AnalogueGain": (1.0, 16.0, 1.0),
             "ExposureValue": (-8.0, 8.0, 0.0), "AeMeteringMode": (0, 3, 0), "AeExposureMode": (0, 3, 0),
             "AeConstraintMode": (0, 3, 0), "AwbEnable": (False, True, None), "AwbMode": (0, 7, 0),
             "ColourGains": (0.0, 32.0, None), "Brightness": (-1.0, 1.0, 0.0), "Contrast": (0.0, 32.0, 1.0),
             "Saturation": (0.0, 32.0, 1.0), "Sharpness": (0.0, 16.0, 1.0), "NoiseReductionMode": (0, 4, 0),
-            "FrameDurationLimits": (8333, 694444444, None),
+            "FrameDurationLimits": (33333, 120000, 33333),
             "ScalerCrop": ((0, 0, 64, 64), (0, 0, *self.s["pixel"]), (0, 0, *self.s["pixel"])),
         }
         if pi5:
@@ -158,6 +181,10 @@ class Picamera2:
                       "AfRange": (0, 2, 0), "AfSpeed": (0, 1, 0), "AfMetering": (0, 1, 0), "AfWindows": (None, None, None)})
         self.camera_controls = c
 
+    def save(self, img, metadata, file_output, format=None, exif_data=None):     # Helpers.save
+        img.save(file_output, format=format, **({"quality": self.options.get("quality", 90)} if format == "JPEG" else {}))
+        CALLS.append(("helpers.save", os.path.basename(str(file_output)), format))
+
     @property
     def camera_properties(self):
         return {"Model": _sensor(), "PixelArraySize": self.s["pixel"],
@@ -167,6 +194,7 @@ class Picamera2:
     def sensor_modes(self):
         if self.started:
             raise RuntimeError("fake: sensor_modes while started")
+        self._real_limits(self.s["modes"][-1])
         return [{"format": "SRGGB10_CSI2P", "unpacked": "SRGGB10", "bit_depth": bd, "size": sz, "fps": fps,
                  "crop_limits": cl, "exposure_limits": (self.s["exp"][0], self.s["exp"][1], None)}
                 for sz, fps, bd, cl in self.s["modes"]]
@@ -231,12 +259,20 @@ class Picamera2:
             s = config.get(k)
             if s:
                 w, h = s["size"]
-                s["size"] = (w // 64 * 64 if k == "lores" else w // 2 * 2, h // 2 * 2)
+                a = (128 if s["format"] == "YUV420" else 64) if optimal else 2
+                s["size"] = (w // a * a, h // 2 * 2)
+
+    def _real_limits(self, mode):
+        self.camera_controls["ExposureTime"] = (self.s["exp"][0], self.s["exp"][1], 20000)
+        self.camera_controls["AnalogueGain"] = (self.s["gain"][0], self.s["gain"][1], 1.0)
+        self.camera_controls["FrameDurationLimits"] = (int(1e6 / mode[1]), self.s["exp"][1] + 500, 33333)
 
     def configure(self, camera_config=None):
         if self.started:
             raise RuntimeError("Camera must be stopped before configuring")
         self.camera_config = camera_config
+        want = (camera_config.get("sensor") or {}).get("output_size")
+        self._real_limits(next((m for m in self.s["modes"] if m[0] == want), self.s["modes"][-1]))
         self.set_controls(camera_config.get("controls", {}))
         CALLS.append(("configure", camera_config["use_case"], camera_config["main"]["size"],
                       (camera_config.get("sensor") or {}).get("output_size")))
@@ -251,6 +287,9 @@ class Picamera2:
 
     def close(self):
         self.started = False
+        Picamera2._cm.cameras.pop(self.camera_num, None)
+        if not Picamera2._cm.cameras:
+            Picamera2._cm._cms = None
         CALLS.append(("close",))
 
     # -------------------------------------------------- controls
@@ -267,7 +306,7 @@ class Picamera2:
                 assert len(v) == 2 and all(isinstance(x, float) for x in v), (k, v)
             elif isinstance(lo, bool):
                 assert isinstance(v, bool), (k, v)
-            elif isinstance(lo, (int, float)) and not (k in ("ExposureTime", "AnalogueGain") and v == 0):
+            elif isinstance(lo, (int, float)) and k not in ("ExposureTime", "AnalogueGain"):  # libcamera clamps those
                 assert lo <= v <= hi, f"{k}={v} outside {lo}..{hi}"
             self._ctrl[k] = v
         CALLS.append(("set_controls", dict(controls)))
@@ -298,6 +337,7 @@ class Picamera2:
         if not self.started:
             raise RuntimeError("fake: switch_mode while stopped")
         old = self.camera_config
+        CALLS.append(("still_sensor", (camera_config.get("sensor") or {}).get("output_size")))
         self.set_controls(camera_config.get("controls", {}))
         req = CompletedRequest(self, camera_config)
         self.camera_config = old
@@ -318,6 +358,11 @@ class Picamera2:
         enc_stream = self.camera_config.get("encode") or "main"
         if self.camera_config.get(enc_stream) is None:
             raise RuntimeError("Encode stream not defined")
+        rate = getattr(encoder, "framerate", None)
+        if type(encoder).__name__.startswith("Libav") and not hasattr(rate, "numerator"):
+            output.start()      # the real library has opened the file by now
+            open(output.file, "ab").close()
+            raise AttributeError("'float' object has no attribute 'numerator'")   # PyAV add_stream(rate=float)
         encoder.output = output
         encoder._quality = quality
         encoder._t0 = time.time()

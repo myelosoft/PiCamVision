@@ -2,6 +2,7 @@
 detects: Camera Module 1/2/3, HQ, Global Shutter, AI Camera and third-party
 sensors with a dtoverlay. Controls and modes are read from the camera itself.
 """
+import os
 import time
 
 from . import camera_db
@@ -62,8 +63,18 @@ class Picam2Backend(Backend):
         except Exception as e:
             raise NoCameraError(f"Picamera2 is not installed ({e}). "
                                 "Install it with: sudo apt install python3-picamera2")
-        info = Picamera2.global_camera_info()
+        platform, encoder = _platform()
+        # libcamera reads the tuning file while it lists the cameras, so it must be chosen first.
+        tuning_file = camera_db.tuning_path(tuning, platform) if tuning else None
+        if tuning and not tuning_file:
+            self.log(f"[camera] tuning {tuning} is not installed; using the default")
+        info = self._list_cameras(Picamera2, tuning_file)
+        if not info and tuning_file:
+            self.log(f"[camera] no camera with tuning {tuning}; using the default")
+            tuning_file = None
+            info = self._list_cameras(Picamera2, None)
         if not info:
+            self._forget_cameras(Picamera2)     # so that "Try again" really looks again
             raise NoCameraError("No camera found. Check the ribbon cable and run 'rpicam-hello --list-cameras'.")
         cams = [{"num": c.get("Num", i), "model": c.get("Model", "?"),
                  "name": camera_db.friendly_name(c.get("Model", "?"))} for i, c in enumerate(info)]
@@ -71,23 +82,30 @@ class Picam2Backend(Backend):
         if camera_num not in nums:
             camera_num = nums[0]
         model = next(c["model"] for c in cams if c["num"] == camera_num)
-        platform, encoder = _platform()
         tunings = camera_db.tuning_files(model, platform)
-        tuning_data, used = None, ""
-        if tuning and tuning in dict(tunings):
-            try:
-                tuning_data, used = Picamera2.load_tuning_file(tuning), tuning
-            except Exception as e:
-                self.log(f"[camera] tuning {tuning} not loaded: {e}")
+        if tuning_file and tuning not in dict(tunings):     # e.g. another camera was plugged in
+            self.log(f"[camera] tuning {tuning} is not for {model}; using the default")
+            tuning_file = None
+            self._list_cameras(Picamera2, None)
+        used = tuning if tuning_file else ""
         try:
-            self.picam2 = Picamera2(camera_num, tuning=tuning_data)
+            self.picam2 = Picamera2(camera_num, tuning=tuning_file)
         except Exception as e:
+            self._forget_cameras(Picamera2)
             msg = str(e)
             if "busy" in msg.lower() or "Device or resource busy" in msg or "acquire" in msg.lower():
                 raise CameraBusyError("The camera is being used by another program "
                                       "(for example CiliaScope or rpicam-hello). Close it and try again.")
             raise
         pc = self.picam2
+        modes = []
+        try:
+            raw_modes = pc.sensor_modes
+        except Exception as e:
+            self.log(f"[camera] could not list sensor modes: {e}")
+            raw_modes = []
+        # Read the controls only now: before the first configure libcamera reports placeholders
+        # (shutter max 1/15 s, gain max 16, at most 30 fps).
         controls = {}
         for k, v in pc.camera_controls.items():
             try:
@@ -95,12 +113,7 @@ class Picam2Backend(Backend):
                 controls[k] = (lo, hi, df)
             except Exception:
                 continue
-        modes = []
-        try:
-            raw_modes = pc.sensor_modes
-        except Exception as e:
-            self.log(f"[camera] could not list sensor modes: {e}")
-            raw_modes = []
+        self._widen_limits(controls, raw_modes)
         props = pc.camera_properties
         full = props.get("PixelArraySize") or (raw_modes[-1]["size"] if raw_modes else (1920, 1080))
         crop_max = props.get("ScalerCropMaximum")
@@ -133,6 +146,38 @@ class Picam2Backend(Backend):
             platform=platform, encoder=encoder, notes=notes)
         self.log(f"[camera] opened #{camera_num}: {self.caps.summary()} ({platform}, {encoder} H.264)")
         return self.caps
+
+    @staticmethod
+    def _forget_cameras(Picamera2):
+        """Drop libcamera's camera list (if no camera is open) so the next look is a fresh one."""
+        try:
+            cm = Picamera2._cm
+            if not cm.cameras:
+                cm._cms = None
+        except Exception:
+            pass
+
+    @classmethod
+    def _list_cameras(cls, Picamera2, tuning_file):
+        if tuning_file:
+            os.environ["LIBCAMERA_RPI_TUNING_FILE"] = tuning_file
+        else:
+            os.environ.pop("LIBCAMERA_RPI_TUNING_FILE", None)
+        cls._forget_cameras(Picamera2)
+        return Picamera2.global_camera_info()
+
+    @staticmethod
+    def _widen_limits(controls, raw_modes):
+        """The limits libcamera reports are those of the current sensor mode. Use the widest over all
+        modes; libcamera itself clamps to what the running mode can do."""
+        exp = [m["exposure_limits"] for m in raw_modes if len(m.get("exposure_limits") or ()) >= 2]
+        if exp and "ExposureTime" in controls:
+            controls["ExposureTime"] = (min(e[0] for e in exp), max(e[1] for e in exp), controls["ExposureTime"][2])
+        fps = [float(m["fps"]) for m in raw_modes if m.get("fps")]
+        if fps and "FrameDurationLimits" in controls:
+            lo, hi, df = controls["FrameDurationLimits"]
+            hi = max(int(hi or 0), int(controls.get("ExposureTime", (0, 0, 0))[1] or 0) + 1000)
+            controls["FrameDurationLimits"] = (min(int(lo or 10**9), int(1e6 / max(fps))), hi, df)
 
     @staticmethod
     def _have_pyav_or_ffmpeg():
@@ -198,7 +243,9 @@ class Picam2Backend(Backend):
             if sensor:
                 kw["sensor"] = sensor
             conf = pc.create_video_configuration(**kw)
+            align = False       # exactly the size that was asked for
         else:
+            align = True
             sensor = self._pick_sensor((PREVIEW_W, int(PREVIEW_W * ss[1] / ss[0])), 15, prefer_full=True)
             aspect = sensor["output_size"] if sensor else ss
             psize = fit_size(aspect, PREVIEW_W)
@@ -208,7 +255,7 @@ class Picam2Backend(Backend):
                 kw["sensor"] = sensor
             conf = pc.create_preview_configuration(**kw)
         try:
-            pc.align_configuration(conf)
+            pc.align_configuration(conf, optimal=align)
         except Exception:
             pass
         pc.configure(conf)
@@ -271,7 +318,6 @@ class Picam2Backend(Backend):
     def capture_still(self, base, fmt, cfg, controls, size):
         pc = self.picam2
         exts = STILL_FORMATS[fmt][1]
-        need_raw = "dng" in exts
         af_done = None
         if self.caps.has_af and not cfg.get("auto") and int(cfg.get("af_mode", 2)) == 1 \
                 and cfg.get("af_on_capture", True):
@@ -281,13 +327,15 @@ class Picam2Backend(Backend):
                 self.log(f"[camera] autofocus failed: {e}")
         kw = dict(main={"size": tuple(size), "format": "BGR888"}, transform=self._transform(cfg),
                   controls=controls)
-        if need_raw:
-            kw["raw"] = {}
-        else:
-            kw["raw"] = None
+        # Always read the whole sensor at its best bit depth: with a small photo size Picamera2 would
+        # otherwise pick a cropped sensor mode and the photo would show less than the live view.
+        full = [m for m in self.caps.modes if m["crop_full"]]
+        if full:
+            m = max(full, key=lambda m: (m["size"][0] * m["size"][1], m["bit_depth"]))
+            kw["sensor"] = {"output_size": m["size"], "bit_depth": m["bit_depth"]}
         still = pc.create_still_configuration(**kw)
         try:
-            pc.align_configuration(still)
+            pc.align_configuration(still, optimal=False)     # keep the full width (4056, not 4032)
         except Exception:
             pass
         pc.options["quality"] = int(cfg.get("jpeg_quality", 93))
@@ -297,10 +345,17 @@ class Picam2Backend(Backend):
         files = []
         try:
             md = req.get_metadata()
+            fixed = None
+            if self.flat is not None and exts != ["dng"]:
+                from PIL import Image
+                fixed = Image.fromarray(self.flat.apply(req.make_array("main"), md.get("ScalerCrop"),
+                                                        (cfg.get("hflip"), cfg.get("vflip"))))
             for ext in exts:
                 p = f"{base}.{ext}"
                 if ext == "dng":
                     req.save_dng(p)
+                elif fixed is not None:
+                    pc.helpers.save(fixed, md, p, format=PIL_FORMAT[ext])
                 else:
                     req.save("main", p, format=PIL_FORMAT[ext])
                 files.append(p)
@@ -329,7 +384,8 @@ class Picam2Backend(Backend):
     # ---------------------------------------------------------------- video
     def _make_encoder(self, codec, cfg):
         from picamera2.encoders import H264Encoder, MJPEGEncoder
-        fps = float(cfg.get("video_fps", 30))
+        # must be an int: PyAV's add_stream(rate=...) refuses a float (Pi 5 software encoders)
+        fps = max(1, int(round(float(cfg.get("video_fps", 30)))))
         br = int(float(cfg.get("video_bitrate_mbps", 0)) * 1_000_000) or None
         cls = H264Encoder if codec == "h264" else MJPEGEncoder
         try:
@@ -365,7 +421,20 @@ class Picam2Backend(Backend):
         out = self._make_output(path, ext)
         q = None if br else getattr(Quality, VIDEO_QUALITY.get(cfg.get("video_quality", "high"),
                                                                VIDEO_QUALITY["high"])[1])
-        pc.start_encoder(enc, out, quality=q)
+        try:
+            pc.start_encoder(enc, out, quality=q)
+        except Exception:
+            # close the half-open file and do not leave an empty video behind
+            try:
+                out.stop()
+            except Exception:
+                pass
+            try:
+                if os.path.getsize(path) == 0:
+                    os.remove(path)
+            except OSError:
+                pass
+            raise
         self._encoder, self._output, self._rec_path = enc, out, path
         self.recording = True
         return path

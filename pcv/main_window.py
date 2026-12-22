@@ -19,6 +19,7 @@ from .formats import (QUALITY_ORDER, STILL_FORMATS, VIDEO_FORMATS, VIDEO_FPS,
                       size_text, still_sizes_for, video_sizes_for)
 from .gallery import GalleryDialog
 from .i18n import get_lang, set_lang, tr
+from .touch import TouchScroll
 from .theme import UI, auto_scale, make_qss, px
 from .widgets import (ComboRow, PreviewView, Section, ShutterButton, SliderRow, Switch, big_button,
                       rgb_to_pixmap)
@@ -61,6 +62,7 @@ class MainWindow(QMainWindow):
         self.last_folder = None
         self.last_files = []
         self.last_thumb = None
+        self.flat_when = ""
         self._nframe = 0
         self.rows = {}
         set_lang(cfg.get("lang", "en"))
@@ -113,6 +115,7 @@ class MainWindow(QMainWindow):
         self.worker.tl_state.connect(self.on_tl_state)
         self.worker.message.connect(self.on_message)
         self.worker.busy.connect(self.on_busy)
+        self.worker.flat_state.connect(self.on_flat_state)
         self.worker.start()
 
     # ================================================================== layout
@@ -276,6 +279,7 @@ class MainWindow(QMainWindow):
         sa.viewport().setObjectName("pane")
         inner.setObjectName("page")
         sa.setWidget(inner)
+        TouchScroll(sa)
         return sa
 
     # ------------------------------------------------------------------ tabs
@@ -400,6 +404,18 @@ class MainWindow(QMainWindow):
             self.rows["zoom"] = g.add(r)
             g.hint(tr("zoom_hint"))
         lay.addWidget(g)
+
+        ff = Section(tr("flat_title"))
+        sw = ff.add(Switch(tr("flat_switch"), cfg["flat_field"] and bool(self.flat_when)))
+        sw.toggled.connect(lambda v: self.set_key("flat_field", bool(v), "worker"))
+        self.rows["flat_field"] = sw
+        self.flat_label = ff.hint("")
+        b = ff.add(big_button(tr("flat_take"), "secondary"))
+        b.clicked.connect(self.take_flat)
+        self.rows["flat_take"] = b
+        ff.hint(tr("flat_hint"))
+        self._show_flat()
+        lay.addWidget(ff)
 
         if caps is not None and caps.tunings:
             sc = Section(tr("tuning_title"))
@@ -1183,13 +1199,36 @@ class MainWindow(QMainWindow):
         self._update_enables()
         self._update_mode_ui()
 
+    def _show_flat(self):
+        self.flat_label.setText(f"{tr('flat_ref')}: {self.flat_when}" if self.flat_when else tr("flat_none"))
+        self.rows["flat_field"].setEnabled(bool(self.flat_when))
+
+    def on_flat_state(self, when, taken):
+        self.flat_when = when
+        if taken:                       # a new reference is meant to be used
+            self.set_key("flat_field", True, "worker")
+        if "flat_field" in self.rows:
+            self.rows["flat_field"].setChecked(bool(when) and self.cfg["flat_field"])
+            self._show_flat()
+
+    def take_flat(self):
+        if self.caps is None or self.busy:
+            return
+        if self.cfg["mode"] != "photo" or self.tl.get("running"):
+            self.preview.toast(tr("flat_photo_mode"), "warn")
+            return
+        if QMessageBox.question(self, tr("flat_title"), tr("flat_confirm"),
+                                QMessageBox.Ok | QMessageBox.Cancel) == QMessageBox.Ok:
+            self.worker.post("flat_capture", self.cfg)
+
     def on_message(self, level, text):
         self.preview.toast(tr(text), level, 4 if level in ("error", "warn") else 2.5)
 
     def on_busy(self, on, what):
         self.busy = on
         if on:
-            txt = {"capture": tr("capturing"), "focus": tr("focusing"), "tl_video": tr("making_video")}.get(what, "…")
+            txt = {"capture": tr("capturing"), "focus": tr("focusing"), "tl_video": tr("making_video"),
+                   "flat": tr("flat_busy")}.get(what, "…")
             if what == "capture" and not (self.cfg["auto"] or self.cfg["ae_auto"]) and self.cfg["shutter_us"] >= 1_000_000:
                 txt += f"  ({shutter_label(self.cfg['shutter_us'])})"
             self.preview.busy_text = txt

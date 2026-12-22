@@ -45,6 +45,7 @@ class Backend:
     caps: Caps
     mode: str = "photo"
     recording: bool = False
+    flat = None                      # FlatField to apply to photos, or None
 
     def open(self, camera_num=0, tuning="") -> Caps:
         raise NotImplementedError

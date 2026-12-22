@@ -36,6 +36,7 @@ class MockBackend(Backend):
         self._bg = None
         self._lens_scan = None
         self._flip = (False, False)
+        self.blank = False          # True: empty background (while taking a background reference)
 
     def open(self, camera_num=0, tuning=""):
         controls = {
@@ -94,7 +95,7 @@ class MockBackend(Backend):
         dt = max(0.0, min(0.2, t - self._last)) if self._last else 1 / 30.0
         self._last = t
         img = (self._bg * 255).astype(np.uint8)
-        for c in self._cells:
+        for c in ([] if self.blank else self._cells):
             c["a"] += c["turn"] * dt
             c["x"] = (c["x"] + math.cos(c["a"]) * c["v"] * dt) % w
             c["y"] = (c["y"] + math.sin(c["a"]) * c["v"] * dt) % h
@@ -185,6 +186,7 @@ class MockBackend(Backend):
         return {"ExposureTime": int(exp), "AnalogueGain": float(gain), "DigitalGain": 1.0,
                 "ColourGains": tuple(cg or (2.0, 1.6)), "ColourTemperature": 4800, "Lux": 420.0,
                 "LensPosition": lp, "FrameDuration": int(1e6 / self._fps), "SensorTemperature": 36.0,
+                "ScalerCrop": tuple(self.ctrl.get("ScalerCrop") or (0, 0, *SENSOR)),
                 "SensorTimestamp": int(time.monotonic() * 1e9), "AfState": 2}
 
     # ------------------------------------------------------------ Backend API
@@ -237,6 +239,8 @@ class MockBackend(Backend):
         img = self._geometry(self._process(self._render(time.time()), for_still=True))
         if cv2 is not None and tuple(size) != (img.shape[1], img.shape[0]):
             img = cv2.resize(img, tuple(size), interpolation=cv2.INTER_CUBIC)
+        if self.flat is not None:
+            img = self.flat.apply(img, self.ctrl.get("ScalerCrop"), self._flip)
         files = []
         for ext in STILL_FORMATS[fmt][1]:
             if ext == "dng":

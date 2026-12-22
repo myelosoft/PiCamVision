@@ -16,7 +16,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "xcb")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from PyQt5.QtCore import QTimer  # noqa: E402
-from PyQt5.QtWidgets import QApplication, QMessageBox  # noqa: E402
+from PyQt5.QtWidgets import QApplication  # noqa: E402
 
 from pcv import config as cfgmod  # noqa: E402
 from pcv.gallery import GalleryDialog  # noqa: E402

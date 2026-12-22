@@ -7,7 +7,7 @@ Photo · video · time-lapse – fully automatic or fully manual – no command 
 
 <p align="center">
 <a href="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml"><img alt="Host tests" src="https://github.com/myelosoft/PiCamVision/actions/workflows/tests.yml/badge.svg"></a>
-<a href="CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.0-2EA8FF"></a>
+<a href="CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.1-2EA8FF"></a>
 <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 <a href="https://www.raspberrypi.com/documentation/accessories/camera.html"><img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-5%20%C2%B7%204%20%C2%B7%203%20%C2%B7%20Zero%202%20W-C51A4A?logo=raspberrypi&logoColor=white"></a>
 <a href="https://github.com/raspberrypi/picamera2"><img alt="Picamera2" src="https://img.shields.io/badge/Picamera2-libcamera-1a1a2e"></a>
@@ -36,6 +36,7 @@ consistent images and datasets (it is the sister app of the CiliaScope protozoa 
   gain/ISO, EV, metering, white balance, autofocus/lens position, contrast, saturation, sharpness, noise
   reduction, HDR (Pi 5), flip, digital zoom, alternative tuning files (HQ *scientific*, NoIR).
 - **Lock current exposure and colour** – every frame of a dataset gets identical settings.
+- **Even background (optional)** – removes dark or tinted edges in microscope photos; off by default.
 - **Photos:** JPEG, PNG, TIFF, BMP, DNG (RAW), JPEG + DNG. **Video:** MP4/MKV (H.264), raw H.264,
   AVI/MKV (MJPEG), raw MJPEG. **Time-lapse** with an automatic MP4.
 - **Dataset-ready files:** `PREFIX_SAMPLE_date_time_0001` names, a JSON sidecar with all settings and camera

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiCamVision – Easy camera studio for every Raspberry Pi camera</title>
+<meta name="description" content="Free, open-source camera app for all Raspberry Pi cameras: photo, video and time-lapse, auto or manual, with dataset-friendly files. Touch, mouse and keyboard, any screen size. Thai / English.">
+<meta name="theme-color" content="#05080f">
+<meta property="og:title" content="PiCamVision – every Raspberry Pi camera, ready in one tap">
+<meta property="og:description" content="Photo, video and time-lapse for Raspberry Pi cameras – auto or fully manual, no command line. Free (MIT).">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="lang-th" id="top">
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/icon.png" alt=""> PiCamVision <small>NKR ESID CUEE</small></a>
+    <button class="pill-btn menu-btn" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="#cameras"><span class="th">กล้อง</span><span class="en">Cameras</span></a>
+      <a href="#features"><span class="th">ความสามารถ</span><span class="en">Features</span></a>
+      <a href="#screens"><span class="th">ทุกหน้าจอ</span><span class="en">Any screen</span></a>
+      <a href="#datasets"><span class="th">ทำ dataset</span><span class="en">Datasets</span></a>
+      <a href="#install"><span class="th">ติดตั้ง</span><span class="en">Install</span></a>
+      <a href="#test"><span class="th">ทดสอบ</span><span class="en">Test</span></a>
+      <a class="th" href="manual/th/">คู่มือ ↗</a><a class="en" href="manual/en/">Manual ↗</a>
+      <button class="pill-btn" id="langbtn" onclick="toggleLang()">EN</button>
+      <a href="https://github.com/myelosoft/PiCamVision">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow">FREE &amp; OPEN SOURCE · v1.0.1 · MIT</span>
+        <h1 class="th">กล้อง Raspberry Pi <em>ทุกรุ่น</em><br>ถ่ายได้ทันที ไม่ต้องพิมพ์คำสั่ง</h1>
+        <h1 class="en">Every Raspberry Pi camera,<br>ready in <em>one tap</em> – no command line</h1>
+        <div class="byline">BY NKR ESID CUEE</div>
+        <p class="lead th">ภาพนิ่ง วิดีโอ และไทม์แลปส์ เลือกได้ทั้งอัตโนมัติและปรับเองทุกค่า ตั้งแต่ Camera Module 1 ถึง HQ Camera
+          ใช้ง่ายกว่า <code>rpicam-still</code> และ <code>rpicam-vid</code> สำหรับมือใหม่ และพร้อมสำหรับเก็บ dataset งานวิจัย</p>
+        <p class="lead en">Photo, video and time-lapse – fully automatic or every setting in your hands – from Camera Module 1
+          to the HQ Camera. Easier than <code>rpicam-still</code> and <code>rpicam-vid</code> for beginners, ready for research datasets.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/myelosoft/PiCamVision/releases/latest">⬇ <span class="th">ดาวน์โหลด</span><span class="en">Download</span></a>
+          <a class="btn th" href="manual/th/">📘 คู่มือการใช้งาน</a><a class="btn en" href="manual/en/">📘 User manual</a>
+          <a class="btn" href="https://github.com/myelosoft/PiCamVision">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="device"><img src="assets/img/main_en.png" alt="PiCamVision main screen" class="en"><img src="assets/img/main_th.png" alt="หน้าจอหลัก PiCamVision" class="th"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8+</b><span class="th">รุ่นกล้อง ทางการ + ผู้ผลิตอื่น</span><span class="en">official + third-party cameras</span></div>
+      <div class="stat"><b>6 + 6</b><span class="th">ชนิดไฟล์ภาพ + วิดีโอ</span><span class="en">photo + video formats</span></div>
+      <div class="stat"><b>11 min</b><span class="th">ชัตเตอร์ยาวสุด (HQ)</span><span class="en">longest shutter (HQ)</span></div>
+      <div class="stat"><b>800×480→4K</b><span class="th">ปรับตามทุกจอ</span><span class="en">fits every screen</span></div>
+      <div class="stat"><b>👆 🖱 ⌨</b><span class="th">สัมผัส เมาส์ คีย์บอร์ด</span><span class="en">touch, mouse, keyboard</span></div>
+      <div class="stat"><b>0</b><span class="th">คำสั่งที่ต้องพิมพ์</span><span class="en">commands to type</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cameras">
+  <div class="wrap">
+    <div class="num">01 · CAMERAS</div>
+    <h2 class="th">ใช้ได้กับกล้องทุกตัวที่ libcamera มองเห็น</h2>
+    <h2 class="en">Works with every camera libcamera can see</h2>
+    <p class="sub th">แอพอ่านค่าที่ปรับได้และโหมดเซนเซอร์จากตัวกล้องเอง จึงแสดงเฉพาะสิ่งที่กล้องของคุณทำได้จริง เช่น ส่วนโฟกัสจะมีเฉพาะกล้องโฟกัสอัตโนมัติ</p>
+    <p class="sub en">Controls and sensor modes are read from the camera itself, so you only see what your camera can really do – focus controls appear only on autofocus cameras, for example.</p>
+    <div class="cards four">
+      <div class="card"><div class="label">IMX708</div><h3>Camera Module 3</h3><p class="th">12 MP · ปกติ / Wide / NoIR</p><p class="en">12 MP · standard / Wide / NoIR</p><span class="tag af">autofocus</span><span class="tag">120 fps</span><span class="tag">HDR (Pi 5)</span></div>
+      <div class="card"><div class="label">IMX477</div><h3>HQ Camera</h3><p class="th">12.3 MP · เลนส์ C/CS, M12 · กล้องจุลทรรศน์</p><p class="en">12.3 MP · C/CS, M12 lenses · microscopes</p><span class="tag">scientific tuning</span><span class="tag">11 min shutter</span></div>
+      <div class="card"><div class="label">IMX296</div><h3>Global Shutter</h3><p class="th">1.6 MP · ไม่บิดเบี้ยวเมื่อวัตถุเคลื่อนที่เร็ว</p><p class="en">1.6 MP · no distortion of fast motion</p><span class="tag">60 fps</span></div>
+      <div class="card"><div class="label">IMX219 · IMX355</div><h3>Camera Module 2</h3><p class="th">8 MP · ปกติ / NoIR</p><p class="en">8 MP · standard / NoIR</p><span class="tag">NoIR tuning</span></div>
+      <div class="card"><div class="label">IMX500</div><h3>AI Camera</h3><p class="th">12.3 MP · ใช้เป็นกล้องปกติได้</p><p class="en">12.3 MP · used as a normal camera</p></div>
+      <div class="card"><div class="label">OV5647</div><h3>Camera Module 1</h3><p class="th">5 MP · รุ่นเก่าก็ยังใช้ได้</p><p class="en">5 MP · the legacy one still works</p></div>
+      <div class="card"><div class="label">THIRD-PARTY</div><h3 class="th">ผู้ผลิตอื่น</h3><h3 class="en">Third-party</h3><p>IMX290 · IMX327 · IMX378 · IMX519 · Arducam 64MP · OV9281 · ST VD55G1 / VD56G3</p></div>
+      <div class="card"><div class="label">RASPBERRY PI</div><h3>Pi 5 · Pi 4 · Pi 3 · Zero 2 W</h3><p class="th">Pi 5 ใช้กล้อง 2 ตัวและสลับในแอพได้</p><p class="en">Two cameras on a Pi 5, switch in the app</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="num">02 · FEATURES</div>
+    <h2 class="th">ง่ายสำหรับมือใหม่ ละเอียดพอสำหรับงานวิจัย</h2>
+    <h2 class="en">Simple for beginners, precise enough for research</h2>
+    <div class="cards">
+      <div class="card"><div class="label">AUTO</div><h3 class="th">สวิตช์เดียว อัตโนมัติทั้งหมด</h3><h3 class="en">One switch, all automatic</h3><p class="th">กล้องปรับแสง สี และโฟกัสให้เอง กดชัตเตอร์อย่างเดียว</p><p class="en">The camera sets exposure, colour and focus. Just press the shutter.</p></div>
+      <div class="card"><div class="label">MANUAL</div><h3 class="th">ปรับเองทุกค่า</h3><h3 class="en">Every setting by hand</h3><p class="th">ชัตเตอร์ เกน/ISO EV การวัดแสง สมดุลแสงขาว โฟกัส คอนทราสต์ ความอิ่มสี ความคม ลดสัญญาณรบกวน HDR ซูม</p><p class="en">Shutter, gain/ISO, EV, metering, white balance, focus, contrast, saturation, sharpness, noise reduction, HDR, zoom.</p></div>
+      <div class="card"><div class="label">LOCK</div><h3 class="th">ล็อกค่าแสงและสี</h3><h3 class="en">Lock exposure and colour</h3><p class="th">เก็บค่าที่โหมดอัตโนมัติเลือก ให้ทุกภาพเหมือนกัน เหมาะกับ dataset และไทม์แลปส์</p><p class="en">Freeze what Auto chose so every frame matches – for datasets and time-lapses.</p></div>
+      <div class="card"><div class="label">PHOTO</div><h3>JPEG · PNG · TIFF · BMP · DNG</h3><p class="th">ความละเอียดเต็มเซนเซอร์ หรือ JPEG + DNG พร้อมกัน</p><p class="en">Full sensor resolution, or JPEG + DNG at once.</p></div>
+      <div class="card"><div class="label">VIDEO</div><h3>MP4 · MKV · AVI · H.264 · MJPEG</h3><p class="th">เลือกขนาด อัตราเฟรม คุณภาพหรือบิตเรต หยุดอัตโนมัติ ถ่ายภาพระหว่างบันทึกได้</p><p class="en">Size, frame rate, quality or bit rate, auto stop, photos while recording.</p></div>
+      <div class="card"><div class="label">TIME-LAPSE</div><h3 class="th">ไทม์แลปส์ + วิดีโออัตโนมัติ</h3><h3 class="en">Time-lapse + automatic video</h3><p class="th">ทุก 1 วินาที – 1 ชั่วโมง แล้วรวมเป็น MP4 ให้</p><p class="en">Every 1 s – 1 h, joined into an MP4 at the end.</p></div>
+      <div class="card"><div class="label">DATASET</div><h3 class="th">ไฟล์พร้อมใช้ทำ dataset</h3><h3 class="en">Dataset-ready files</h3><p class="th">ชื่อไฟล์มีป้ายตัวอย่างและเลขลำดับ ไฟล์ JSON คู่ทุกภาพ และ captures.csv</p><p class="en">Sample label + counter in names, a JSON sidecar per file, captures.csv per folder.</p></div>
+      <div class="card"><div class="label">HELPERS</div><h3 class="th">ตัวช่วยบนภาพสด</h3><h3 class="en">Live view helpers</h3><p class="th">ฮิสโตแกรม มาตรวัดโฟกัส ไฮไลต์ขอบที่ชัด เส้นช่วย แถบข้อมูล</p><p class="en">Histogram, focus meter, focus peaking, guide lines, info line.</p></div>
+      <div class="card"><div class="label">PRESETS · GALLERY · TH/EN</div><h3 class="th">ชุดค่า แกลเลอรี สองภาษา</h3><h3 class="en">Presets, gallery, two languages</h3><p class="th">บันทึกชุดค่าต่อเลนส์ ดู/ลบไฟล์ในแอพ สลับไทย-อังกฤษ และมีกล้องจำลองให้ลอง</p><p class="en">Presets per lens, browse/delete files, Thai/English, and a demo camera to try.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="num">03 · ANY SCREEN</div>
+    <h2 class="th">จอเล็ก จอใหญ่ จอแนวตั้ง · นิ้ว เมาส์ หรือคีย์บอร์ด</h2>
+    <h2 class="en">Small, large or portrait screens · finger, mouse or keyboard</h2>
+    <p class="sub th">หน้าต่างปรับตามจอตั้งแต่จอสัมผัส 800×480 ถึงจอ 4K ปรับขนาดตัวอักษรและปุ่มได้ ถ้าจอตั้ง แผงตั้งค่าจะย้ายไปอยู่ใต้ภาพ</p>
+    <p class="sub en">The window adapts from 800×480 touch screens to 4K monitors, with adjustable text and button size. On a portrait screen the settings move below the picture.</p>
+    <div class="shots">
+      <figure><img src="assets/img/screen_1920x1080.png" alt="Full HD"><figcaption>1920×1080 · <span class="th">จอ Full HD</span><span class="en">Full HD monitor</span></figcaption></figure>
+      <figure><img src="assets/img/screen_portrait.png" alt="Portrait"><figcaption>720×1280 · <span class="th">จอแนวตั้ง</span><span class="en">portrait</span></figcaption></figure>
+    </div>
+    <div class="split" style="margin-top:26px">
+      <div class="cards" style="grid-template-columns:1fr">
+        <div class="card"><div class="label">TOUCH</div><p class="th">ปุ่มใหญ่ แถบเลื่อนมีปุ่ม − / + แตะภาพสองครั้งเพื่อดูภาพเต็ม</p><p class="en">Large buttons, sliders with − / + steps, double-tap the picture for full view.</p></div>
+        <div class="card"><div class="label">MOUSE</div><p class="th">หมุนล้อบนภาพเพื่อซูม คลิกขวาเปิดเมนูลัด ล้อเมาส์ไม่เปลี่ยนค่าโดยไม่ตั้งใจ</p><p class="en">Wheel on the picture zooms, right-click opens a quick menu, the wheel never changes a setting by accident.</p></div>
+        <div class="card"><div class="label">SCREEN SIZE</div><img src="assets/img/screen_800x480.png" alt="800x480" style="border-radius:8px;border:1px solid var(--line)"><p style="margin-top:8px">800×480 <span class="th">จอสัมผัส 5–7 นิ้ว</span><span class="en">5–7" touch screen</span></p></div>
+      </div>
+      <div class="card"><div class="label">KEYBOARD</div>
+        <table class="keys">
+          <tr><td>Space / Enter</td><td class="th">ถ่ายภาพ / เริ่ม-หยุด</td><td class="en">Photo / start-stop</td></tr>
+          <tr><td>1 · 2 · 3</td><td class="th">ภาพนิ่ง · วิดีโอ · ไทม์แลปส์</td><td class="en">Photo · Video · Time-lapse</td></tr>
+          <tr><td>F</td><td class="th">โฟกัสตอนนี้</td><td class="en">Focus now</td></tr>
+          <tr><td>A</td><td class="th">เปิด/ปิดอัตโนมัติ</td><td class="en">Auto on/off</td></tr>
+          <tr><td>L</td><td class="th">ล็อกค่าแสงและสี</td><td class="en">Lock exposure and colour</td></tr>
+          <tr><td>+ / − / 0</td><td class="th">ซูม</td><td class="en">Zoom</td></tr>
+          <tr><td>G / O</td><td class="th">แกลเลอรี / เปิดโฟลเดอร์</td><td class="en">Gallery / folder</td></tr>
+          <tr><td>H</td><td class="th">ซ่อน/แสดงแผงตั้งค่า</td><td class="en">Hide/show settings</td></tr>
+          <tr><td>F11 / Esc</td><td class="th">เต็มจอ / ย้อนกลับ</td><td class="en">Full screen / back</td></tr>
+          <tr><td>F1</td><td class="th">รายการคีย์ลัด</td><td class="en">Shortcut list</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="datasets">
+  <div class="wrap">
+    <div class="num">04 · DATASETS</div>
+    <h2 class="th">ทุกไฟล์รู้ว่าถ่ายมาอย่างไร</h2>
+    <h2 class="en">Every file knows how it was taken</h2>
+    <div class="split">
+      <div>
+        <p class="sub th">ตัวอย่างการเก็บภาพจากกล้องจุลทรรศน์ด้วย HQ Camera (ใช้คู่กับ CiliaScope ได้):</p>
+        <p class="sub en">Example: collecting microscope images with the HQ Camera (pairs with CiliaScope):</p>
+        <ol class="steps th">
+          <li>เลือกไฟล์ปรับจูน <b>Scientific</b> ให้สีแม่นยำ</li>
+          <li>โฟกัสโดยดู <b>มาตรวัดโฟกัส</b> และ <b>ไฮไลต์ขอบที่ชัด</b></li>
+          <li>รอค่าอัตโนมัตินิ่ง แล้วกด <b>ล็อกค่าแสงและสี</b></li>
+          <li>เลือก <b>PNG / TIFF</b> กรอก <b>ตัวอย่าง</b> และ <b>บันทึกย่อ</b></li>
+          <li>ถ่ายภาพ วิดีโอ หรือไทม์แลปส์ แล้วบันทึกเป็น <b>ชุดค่า</b> ต่อเลนส์</li>
+        </ol>
+        <ol class="steps en">
+          <li>Pick the <b>Scientific</b> colour tuning for accurate colour</li>
+          <li>Focus with the <b>focus meter</b> and <b>focus peaking</b></li>
+          <li>Let Auto settle, then press <b>Lock exposure and colour</b></li>
+          <li>Choose <b>PNG / TIFF</b>, fill in <b>Sample</b> and <b>Note</b></li>
+          <li>Take photos, video or a time-lapse; save a <b>preset</b> per objective</li>
+        </ol>
+      </div>
+      <div>
+<pre><span class="c"># ~/PiCamVision_data/2026-12-18/</span>
+IMG_paramecium_A1_20261218_101530_0007.png
+IMG_paramecium_A1_20261218_101530_0007.json
+captures.csv
+
+<span class="c"># IMG_..._0007.json</span>
+{ "app": "PiCamVision", "version": "1.0.1",
+  "camera": { "model": "imx477", "name": "HQ Camera",
+              "tuning": "imx477_scientific.json" },
+  "sample": "paramecium_A1", "note": "10x, 25 °C",
+  "metadata": { "ExposureTime": 9992, "AnalogueGain": 1.0,
+                "ColourGains": [2.1, 1.7], "Lux": 310.2 } }</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="num">05 · INSTALL</div>
+    <h2 class="th">สามคำสั่ง แล้วเปิดจากเมนูได้เลย</h2>
+    <h2 class="en">Three commands, then start it from the menu</h2>
+    <div class="split">
+<pre><span class="c"># Raspberry Pi OS Bookworm or newer</span>
+<span class="p">$ </span>git clone https://github.com/myelosoft/PiCamVision.git
+<span class="p">$ </span>cd PiCamVision
+<span class="p">$ </span>bash install.sh
+
+<span class="c"># start (or use the menu: Graphics → PiCamVision)</span>
+<span class="p">$ </span>~/PiCamVision/run.sh
+<span class="p">$ </span>~/PiCamVision/run.sh --demo   <span class="c"># no camera needed</span></pre>
+      <div>
+        <div class="note th"><b>ยังไม่มีกล้อง?</b> รัน <code>python3 picamvision.py --demo</code> บนคอมพิวเตอร์ Linux เครื่องใดก็ได้ จะได้ภาพจำลองจากกล้องจุลทรรศน์และปรับค่าได้ทุกอย่าง</div>
+        <div class="note en"><b>No camera yet?</b> Run <code>python3 picamvision.py --demo</code> on any Linux PC: a simulated microscope picture with every control working.</div>
+        <div class="note th"><b>อัปเกรด</b> รัน <code>install.sh</code> ของเวอร์ชันใหม่ เวอร์ชันเดิมเก็บไว้ที่ <code>~/PiCamVision.prev</code> การตั้งค่าและภาพไม่ถูกแตะต้อง</div>
+        <div class="note en"><b>Upgrading</b> – run the new <code>install.sh</code>; the old copy stays in <code>~/PiCamVision.prev</code>, settings and pictures are untouched.</div>
+        <p style="margin-top:16px"><a class="th" href="manual/th/#s3">คู่มือการติดตั้งฉบับเต็ม →</a><a class="en" href="manual/en/#3-install">Full install guide →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wrap">
+    <div class="num">06 · TEST &amp; FEEDBACK</div>
+    <h2 class="th">ทดสอบกับกล้องจริง แล้วส่งผลกลับมา</h2>
+    <h2 class="en">Test with your real camera, send the report back</h2>
+    <div class="split">
+      <div>
+        <p class="sub th">สคริปต์ทดสอบตรวจทุกอย่างที่แอพทำกับกล้องของคุณ วัดความเร็ว และสร้างรายงานสั้น ๆ ให้แนบใน GitHub issue เพื่อปรับปรุงเวอร์ชันถัดไป</p>
+        <p class="sub en">The test checks everything the app does with your camera, measures speed and writes a short report you attach to a GitHub issue to improve the next version.</p>
+        <div class="cards" style="grid-template-columns:1fr 1fr">
+          <div class="card"><div class="label">CAMERA</div><p class="th">ชัตเตอร์ เกน สมดุลแสงขาว ซูม HDR โฟกัส ถึงเซนเซอร์จริงหรือไม่</p><p class="en">Shutter, gain, white balance, zoom, HDR, focus really reach the sensor</p></div>
+          <div class="card"><div class="label">FILES</div><p class="th">ภาพทุกชนิดไฟล์และความละเอียด วิดีโอทุกชนิด (ffprobe)</p><p class="en">Every photo format and size, every video format (ffprobe)</p></div>
+          <div class="card"><div class="label">APP</div><p class="th">ภาพ + JSON + CSV วิดีโอ ไทม์แลปส์ และหน้าต่างแอพ</p><p class="en">Photo + JSON + CSV, video, time-lapse and the app window</p></div>
+          <div class="card"><div class="label">YOU</div><p class="th">คำถามสั้น ๆ เรื่องการใช้งานจริง</p><p class="en">A few questions about real use</p></div>
+        </div>
+      </div>
+<pre><span class="p">$ </span>cd ~/PiCamVision
+<span class="p">$ </span>python3 tools/pcv_hwtest.py --gui --ask
+
+[  ok ] C4  Manual shutter and gain reach the sensor
+[  ok ] C10 Photos in every format (full resolution)
+[  ok ] V1  Video mp4_h264 1920x1080 @ 30 fps
+...
+Send this file as feedback:
+  picamvision_hwtest_raspberrypi_20261218.tar.gz</pre>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="num">07 · SCREENSHOTS</div>
+    <h2 class="th">หน้าตาจริงของแอพ</h2>
+    <h2 class="en">What it looks like</h2>
+    <div class="gallery">
+      <figure><img class="th" src="assets/img/manual_th.png" alt=""><img class="en" src="assets/img/manual_en.png" alt=""><figcaption class="th">ปรับค่าแสงเอง แถบเลื่อนเริ่มจากค่าอัตโนมัติ</figcaption><figcaption class="en">Manual exposure starts from the Auto values</figcaption></figure>
+      <figure><img class="th" src="assets/img/helpers_th.png" alt=""><img class="en" src="assets/img/helpers_en.png" alt=""><figcaption class="th">ฮิสโตแกรม มาตรวัดโฟกัส ไฮไลต์ขอบ เส้นช่วย</figcaption><figcaption class="en">Histogram, focus meter, peaking, guide lines</figcaption></figure>
+      <figure><img class="th" src="assets/img/recording_th.png" alt=""><img class="en" src="assets/img/recording_en.png" alt=""><figcaption class="th">กำลังบันทึกวิดีโอ</figcaption><figcaption class="en">Recording video</figcaption></figure>
+      <figure><img class="th" src="assets/img/timelapse_th.png" alt=""><img class="en" src="assets/img/timelapse_en.png" alt=""><figcaption class="th">ไทม์แลปส์กำลังทำงาน</figcaption><figcaption class="en">Time-lapse running</figcaption></figure>
+      <figure><img class="th" src="assets/img/tab_save_th.png" alt=""><img class="en" src="assets/img/tab_save_en.png" alt=""><figcaption class="th">ชนิดไฟล์และชื่อไฟล์</figcaption><figcaption class="en">File types and names</figcaption></figure>
+      <figure><img class="th" src="assets/img/gallery_th.png" alt=""><img class="en" src="assets/img/gallery_en.png" alt=""><figcaption class="th">แกลเลอรีในแอพ</figcaption><figcaption class="en">Built-in gallery</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="credits" class="credits">
+  <div class="wrap">
+    <div class="num">08 · CREDITS</div>
+    <h2 class="th">ใครทำ และขอบคุณใคร</h2>
+    <h2 class="en">Who made it, and thanks</h2>
+    <div class="split">
+      <div>
+        <div class="card"><div class="label">ENGINEERED BY</div>
+          <p class="who">Dr. Natthakorn Kasamsumran (NKR)</p>
+          <p>Embedded Systems and IC Design (ESID) Research Laboratory, Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University</p>
+        </div>
+        <div class="card" style="margin-top:16px"><div class="label">WITH THANKS TO</div>
+          <ul style="color:var(--muted);margin:8px 0 0;padding-left:18px">
+            <li>Raspberry Pi – Picamera2, libcamera, rpicam-apps</li>
+            <li>Ideas from RPiCamGUI (Gordon999), raspiCam (Lillifee), RPi_Cam_Web_Interface (S. Melchior, R. Tidey) – all MIT, no code copied</li>
+            <li>Qt / PyQt5, OpenCV, NumPy, Pillow, FFmpeg, PyAV</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card cite"><div class="label">CITING</div>
+<pre id="cite">N. Kasamsumran, "PiCamVision: an easy camera studio for
+Raspberry Pi cameras," version 1.0.1, Embedded Systems and IC
+Design (ESID) Research Laboratory, Department of Electrical
+Engineering, Chulalongkorn University, 2026. [Online].
+Available: https://github.com/myelosoft/PiCamVision</pre>
+          <button class="pill-btn" onclick="copyCite(this)">Copy</button>
+        </div>
+        <p style="color:var(--muted);margin-top:14px"><span class="th">สัญญาอนุญาต MIT – ใช้ คัดลอก แก้ไข และเผยแพร่ได้ฟรี</span><span class="en">MIT License – free to use, copy, modify and share.</span>
+          · <a href="https://github.com/myelosoft/PiCamVision/blob/main/LICENSE">LICENSE</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID) Research Laboratory, Chulalongkorn University · MIT<br>
+    Raspberry Pi is a trademark of Raspberry Pi Ltd. This project is not affiliated with or endorsed by Raspberry Pi Ltd.
+    <div class="row">
+      <a href="https://github.com/myelosoft/PiCamVision">GitHub</a>
+      <a href="manual/en/">Manual (EN)</a><a href="manual/th/">คู่มือ (TH)</a>
+      <a href="https://github.com/myelosoft/PiCamVision/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/myelosoft/PiCamVision/issues/new/choose">Feedback</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

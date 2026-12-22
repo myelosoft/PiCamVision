@@ -144,6 +144,31 @@ def run():
     cfg["grid"] = "off"
     w._send_settings()
 
+    # background correction: off by default, reference, edges like the centre, survives in the sidecar
+    check(cfg["flat_field"] is False and not w.rows["flat_field"].isEnabled(), "background correction is off and locked without a reference")
+    QMessageBox.question = staticmethod(lambda *a, **k: QMessageBox.Ok)
+    w.take_flat()
+    ok = wait(lambda: w.flat_when, 10) and cfg["flat_field"]
+    if REAL and not ok:
+        print("OK   background picture refused (the real scene is not empty): " + w.preview.toast_text)
+        w.flat_when = "test"
+    else:
+        check(ok, "background picture taken, correction on")
+    pump(0.5)
+    w.tabs.setCurrentIndex(1)
+    w.tabs.widget(1).verticalScrollBar().setValue(700)
+    shot("09_flat_field_en")
+    w.tabs.setCurrentIndex(0)
+    n0 = len(captures)
+    w.set_key("photo_format", "jpg", "none")
+    w.on_shutter()
+    check(wait(lambda: len(captures) > n0, 20), "photo with correction")
+    side = json.load(open(os.path.splitext(captures[-1]["files"][0])[0] + ".json"))
+    if ok:
+        check(side.get("flat_field", {}).get("applied") is True, "sidecar says that the photo was corrected")
+    w.rows["flat_field"].setChecked(False)
+    pump(0.3)
+
     # video
     w.set_mode("video")
     pump(0.8)

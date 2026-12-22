@@ -13,6 +13,7 @@ from PyQt5.QtCore import QThread, pyqtSignal
 from . import imaging, saving
 from .backend_base import CameraBusyError, NoCameraError
 from .controls import build_controls
+from .flatfield import FlatField, FlatFieldError, path_for
 from .formats import (VIDEO_FORMATS, build_base, day_folder, free_bytes,
                       next_counter, parse_size, safe_part, still_sizes_for)
 
@@ -38,6 +39,7 @@ class CameraWorker(QThread):
     tl_state = pyqtSignal(object)
     message = pyqtSignal(str, str)              # level, text
     busy = pyqtSignal(bool, str)
+    flat_state = pyqtSignal(str, bool)          # time of the background reference ("" = none), just taken
 
     def __init__(self, cfg, demo=False, log=print):
         super().__init__()
@@ -56,6 +58,7 @@ class CameraWorker(QThread):
         self._rec = None          # dict(path, t0, folder, base)
         self._tl = None           # time-lapse state
         self._errors = 0
+        self.flat = None          # background reference of this camera
 
     # ---------------------------------------------------------------- GUI side
     def post(self, name, cfg=None, **kw):
@@ -97,6 +100,9 @@ class CameraWorker(QThread):
             self.failed.emit("error", f"{type(e).__name__}: {e}")
             return False
         self.backend.configure(stream_mode(self.cfg), self.cfg)
+        self.flat = FlatField.load(path_for(self.caps.model))
+        self._use_flat()
+        self.flat_state.emit(self.flat.when if self.flat else "", False)
         self.opened.emit(self.caps)
         return True
 
@@ -161,6 +167,8 @@ class CameraWorker(QThread):
         fps = (len(self._fps_t) - 1) / max(1e-3, self._fps_t[-1] - self._fps_t[0]) if len(self._fps_t) > 2 else 0
         self._n += 1
         cfg = self.cfg
+        if self.backend.flat is not None and self.backend.mode == "photo":
+            rgb = self.backend.flat.apply(rgb, md.get("ScalerCrop"), (cfg.get("hflip"), cfg.get("vflip")))
         if self._n % 3 == 0:
             a = {}
             if cfg.get("histogram"):
@@ -195,6 +203,7 @@ class CameraWorker(QThread):
                 return
             if "cfg" in kw:
                 self.cfg = kw["cfg"]
+                self._use_flat()
             try:
                 getattr(self, "_cmd_" + name)(**{k: v for k, v in kw.items() if k != "cfg"})
             except Exception as e:
@@ -239,6 +248,40 @@ class CameraWorker(QThread):
             self.busy.emit(False, "")
             self.message.emit("info" if ok else "warn", "focus_ok" if ok else "focus_fail")
 
+    def _use_flat(self):
+        if self.backend is not None:
+            self.backend.flat = self.flat if self.cfg.get("flat_field") else None
+
+    def _cmd_flat_capture(self):
+        """Average live frames of an empty background and keep them as the reference."""
+        if not self.backend or self.backend.mode != "photo" or self._tl:
+            self.message.emit("warn", "flat_photo_mode")
+            return
+        self.busy.emit(True, "flat")
+        b = self.backend
+        try:
+            b.blank = True                      # only the demo camera looks at this
+            b.set_controls(build_controls(dict(self.cfg, zoom=1.0), self.caps, "photo"))
+            for _ in range(12):
+                b.read()
+            total = None
+            for _ in range(16):
+                rgb, md = b.read()
+                total = rgb.astype("float32") if total is None else total + rgb
+            crop = md.get("ScalerCrop") or self.caps.crop_max or (0, 0, *self.caps.sensor_size)
+            flat = FlatField.from_frame(total / 16.0, crop, (self.cfg.get("hflip"), self.cfg.get("vflip")))
+            flat.save(path_for(self.caps.model))
+            self.flat = flat
+            self.flat_state.emit(flat.when, True)
+            self.message.emit("ok", "flat_done")
+        except FlatFieldError as e:
+            self.message.emit("warn", str(e))
+        finally:
+            b.blank = False
+            b.set_controls(build_controls(self.cfg, self.caps, "photo"))
+            self._use_flat()
+            self.busy.emit(False, "")
+
     def _cmd_photo(self):
         if not self.backend:
             return
@@ -268,6 +311,8 @@ class CameraWorker(QThread):
 
     def _record_files(self, kind, base, files, cfg, md, size, fmt, controls=None, extra=None):
         if cfg.get("sidecar", True):
+            if kind == "photo" and self.backend is not None and self.backend.flat is not None and fmt != "dng":
+                extra = dict(extra or {}, flat_field={"applied": True, "reference": self.backend.flat.when})
             saving.write_sidecar(base, saving.sidecar_data(kind, files, cfg, self.caps, md, size,
                                                            controls, extra))
         if cfg.get("csv_log", True):

@@ -2,7 +2,7 @@
 
 APP_NAME = "PiCamVision"
 APP_ID = "picamvision"          # config file, data folder, desktop entry
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TAGLINE_EN = "Easy camera studio for every Raspberry Pi camera"
 TAGLINE_TH = "แอพถ่ายภาพ/วิดีโอใช้ง่าย สำหรับกล้อง Raspberry Pi ทุกรุ่น"
 MAKER = "by NKR ESID CUEE"

@@ -9,6 +9,7 @@ from PyQt5.QtWidgets import (QDialog, QHBoxLayout, QLabel, QListWidget, QListWid
 
 from .brand import C
 from .i18n import tr
+from .touch import TouchScroll
 
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp")
 VIDEO_EXT = (".mp4", ".mkv", ".avi", ".h264", ".mjpeg")
@@ -56,6 +57,8 @@ class GalleryDialog(QDialog):
         self.list.setMovement(QListWidget.Static)
         self.list.setSpacing(6)
         self.list.setMinimumWidth(470)
+        self.list.setVerticalScrollMode(QListWidget.ScrollPerPixel)
+        TouchScroll(self.list)
         self.list.currentItemChanged.connect(self._show)
         self.list.itemDoubleClicked.connect(lambda _i: self._open())
         lay.addWidget(self.list, 1)

@@ -55,7 +55,7 @@
 </div>
 </aside>
   <article><h1 id="picamvision-user-manual">PiCamVision User Manual</h1>
-<p><strong>Version 1.0.0 · English</strong> · <a href="../th/">ภาษาไทย</a></p>
+<p><strong>Version 1.0.1 · English</strong> · <a href="../th/">ภาษาไทย</a></p>
 <p>PiCamVision is a free camera app for Raspberry Pi cameras. It takes photos, records video and makes
 time-lapses with one tap, fully automatic or fully manual, without typing any command. It works with
 every camera the Raspberry Pi camera system (libcamera) can see, from Camera Module 1 to the HQ Camera.</p>
@@ -203,9 +203,9 @@ camera really has (for example, focus controls appear only on autofocus cameras)
 plus <code>camera_auto_detect=0</code>. On boards with two connectors add <code>,cam0</code> for connector 0. Follow the
 camera maker's instructions, then check with <code>rpicam-hello --list-cameras</code>.</p>
 <h2 id="3-install">3. Install</h2>
-<p>Download <code>PiCamVision_v.1.0.0.zip</code> (or clone the GitHub repository), then in a terminal:</p>
-<pre><code class="language-bash">unzip PiCamVision_v.1.0.0.zip
-cd PiCamVision_v.1.0.0
+<p>Download <code>PiCamVision_v.1.0.1.zip</code> (or clone the GitHub repository), then in a terminal:</p>
+<pre><code class="language-bash">unzip PiCamVision_v.1.0.1.zip
+cd PiCamVision_v.1.0.1
 bash install.sh
 </code></pre>
 <p>The installer:</p>
@@ -437,6 +437,19 @@ sharpest point; peaking paints sharp edges red. Both are shown on the screen onl
   <code>imx477_scientific.json</code> (HQ Camera, more accurate and less "pretty" colours – good for microscopy) or
   <code>imx219_noir.json</code> (Camera Module 2 NoIR). The camera restarts with the new tuning.</li>
 </ul>
+<h3 id="even-background-optional">Even background (optional)</h3>
+<p>Off by default; ordinary photos do not need it. On a microscope the edges of the picture are often darker or
+tinted (for example pink). To correct that in photos and time-lapse:</p>
+<ol>
+<li>Choose <strong>Photo</strong>, focus, and let Auto settle (or press <strong>Lock</strong>).</li>
+<li>Move to an empty, evenly lit area: no cells, dust or scale.</li>
+<li><em>Image → Even background → Take background picture…</em>, then <strong>OK</strong>. The correction switches on.</li>
+</ol>
+<p>The centre of the picture keeps its brightness and colour. The app refuses a background picture that is too dark,
+too bright or not empty. Take a new one after changing the objective or the light; one is kept per camera type.
+Switch it off at any time with <strong>Correct uneven light and colour</strong>. Videos, snapshots during video and RAW (DNG)
+files are not corrected. The JSON file of each corrected photo contains <code>"flat_field": {"applied": true, …}</code>.
+The correction is meant for even-looking pictures, not for measuring light intensity.</p>
 <h2 id="11-photo-files">11. Photo files</h2>
 <p><em>Save → Photos</em>:</p>
 <table>
@@ -550,7 +563,7 @@ Tip: press <strong>Lock</strong> first so the brightness does not change between
   sample and note, all settings, the controls sent to the camera and the camera's metadata for that frame:</li>
 </ul>
 <pre><code class="language-json">{
-  &quot;app&quot;: &quot;PiCamVision&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;kind&quot;: &quot;photo&quot;,
+  &quot;app&quot;: &quot;PiCamVision&quot;, &quot;version&quot;: &quot;1.0.1&quot;, &quot;kind&quot;: &quot;photo&quot;,
   &quot;files&quot;: [&quot;IMG_paramecium_A1_20261218_101530_0007.png&quot;],
   &quot;camera&quot;: {&quot;model&quot;: &quot;imx477&quot;, &quot;name&quot;: &quot;HQ Camera&quot;, &quot;sensor_size&quot;: [4056, 3040], &quot;tuning&quot;: &quot;imx477_scientific.json&quot;},
   &quot;sample&quot;: &quot;paramecium_A1&quot;, &quot;note&quot;: &quot;10x objective, 25 °C&quot;,
@@ -853,7 +866,7 @@ RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) – all MIT licensed; no c
 <p>MIT License – free to use, copy, modify and share. Raspberry Pi is a trademark of Raspberry Pi Ltd.
 PiCamVision is not affiliated with or endorsed by Raspberry Pi Ltd.</p></article>
 </div>
-<footer><div class="wrap">PiCamVision 1.0.0 · © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID)
+<footer><div class="wrap">PiCamVision 1.0.1 · © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID)
 Research Laboratory, Chulalongkorn University · MIT · <a href="https://github.com/myelosoft/PiCamVision/edit/main/docs/manual/MANUAL_EN.md">Edit this page</a></div></footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # PiCamVision User Manual
 
-**Version 1.0.0 · English** · [ภาษาไทย](MANUAL_TH.md)
+**Version 1.0.1 · English** · [ภาษาไทย](MANUAL_TH.md)
 
 PiCamVision is a free camera app for Raspberry Pi cameras. It takes photos, records video and makes
 time-lapses with one tap, fully automatic or fully manual, without typing any command. It works with
@@ -80,11 +80,11 @@ camera maker's instructions, then check with `rpicam-hello --list-cameras`.
 
 ## 3. Install
 
-Download `PiCamVision_v.1.0.0.zip` (or clone the GitHub repository), then in a terminal:
+Download `PiCamVision_v.1.0.1.zip` (or clone the GitHub repository), then in a terminal:
 
 ```bash
-unzip PiCamVision_v.1.0.0.zip
-cd PiCamVision_v.1.0.0
+unzip PiCamVision_v.1.0.1.zip
+cd PiCamVision_v.1.0.1
 bash install.sh
 ```
 
@@ -216,6 +216,21 @@ sharpest point; peaking paints sharp edges red. Both are shown on the screen onl
   `imx477_scientific.json` (HQ Camera, more accurate and less "pretty" colours – good for microscopy) or
   `imx219_noir.json` (Camera Module 2 NoIR). The camera restarts with the new tuning.
 
+### Even background (optional)
+
+Off by default; ordinary photos do not need it. On a microscope the edges of the picture are often darker or
+tinted (for example pink). To correct that in photos and time-lapse:
+
+1. Choose **Photo**, focus, and let Auto settle (or press **Lock**).
+2. Move to an empty, evenly lit area: no cells, dust or scale.
+3. *Image → Even background → Take background picture…*, then **OK**. The correction switches on.
+
+The centre of the picture keeps its brightness and colour. The app refuses a background picture that is too dark,
+too bright or not empty. Take a new one after changing the objective or the light; one is kept per camera type.
+Switch it off at any time with **Correct uneven light and colour**. Videos, snapshots during video and RAW (DNG)
+files are not corrected. The JSON file of each corrected photo contains `"flat_field": {"applied": true, …}`.
+The correction is meant for even-looking pictures, not for measuring light intensity.
+
 ## 11. Photo files
 
 *Save → Photos*:
@@ -279,7 +294,7 @@ Tip: press **Lock** first so the brightness does not change between photos.
 
 ```json
 {
-  "app": "PiCamVision", "version": "1.0.0", "kind": "photo",
+  "app": "PiCamVision", "version": "1.0.1", "kind": "photo",
   "files": ["IMG_paramecium_A1_20261218_101530_0007.png"],
   "camera": {"model": "imx477", "name": "HQ Camera", "sensor_size": [4056, 3040], "tuning": "imx477_scientific.json"},
   "sample": "paramecium_A1", "note": "10x objective, 25 °C",

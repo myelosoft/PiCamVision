@@ -55,7 +55,7 @@
 </div>
 </aside>
   <article><h1 id="picamvision">คู่มือการใช้งาน PiCamVision</h1>
-<p><strong>เวอร์ชัน 1.0.0 · ภาษาไทย</strong> · <a href="../en/">English</a></p>
+<p><strong>เวอร์ชัน 1.0.1 · ภาษาไทย</strong> · <a href="../en/">English</a></p>
 <p>PiCamVision เป็นแอพกล้องฟรีสำหรับกล้อง Raspberry Pi ถ่ายภาพนิ่ง บันทึกวิดีโอ และทำไทม์แลปส์ได้ด้วยการแตะครั้งเดียว
 เลือกได้ทั้งโหมดอัตโนมัติและปรับเองทั้งหมด โดยไม่ต้องพิมพ์คำสั่งใน terminal ใช้ได้กับกล้องทุกตัวที่ระบบกล้องของ
 Raspberry Pi (libcamera) มองเห็น ตั้งแต่ Camera Module 1 จนถึง HQ Camera</p>
@@ -204,9 +204,9 @@ Raspberry Pi (libcamera) มองเห็น ตั้งแต่ Camera Modu
 แล้วตรวจด้วย <code>rpicam-hello --list-cameras</code></p>
 <p><a id="s3"></a></p>
 <h2 id="3">3. ติดตั้ง</h2>
-<p>ดาวน์โหลด <code>PiCamVision_v.1.0.0.zip</code> (หรือ clone จาก GitHub) แล้วพิมพ์ใน terminal:</p>
-<pre><code class="language-bash">unzip PiCamVision_v.1.0.0.zip
-cd PiCamVision_v.1.0.0
+<p>ดาวน์โหลด <code>PiCamVision_v.1.0.1.zip</code> (หรือ clone จาก GitHub) แล้วพิมพ์ใน terminal:</p>
+<pre><code class="language-bash">unzip PiCamVision_v.1.0.1.zip
+cd PiCamVision_v.1.0.1
 bash install.sh
 </code></pre>
 <p>ตัวติดตั้งจะ:</p>
@@ -431,6 +431,19 @@ bash install.sh
 <li><strong>การปรับสีของเซนเซอร์:</strong> ไฟล์ปรับจูนอื่นที่ติดตั้งสำหรับเซนเซอร์ของคุณ เช่น <code>imx477_scientific.json</code>
   (HQ Camera ให้สีแม่นยำขึ้นแต่ไม่ปรุงแต่ง เหมาะกับกล้องจุลทรรศน์) หรือ <code>imx219_noir.json</code> (Camera Module 2 NoIR) กล้องจะเริ่มใหม่ด้วยไฟล์ปรับจูนนั้น</li>
 </ul>
+<h3 id="_3">ปรับพื้นหลังให้สม่ำเสมอ (ไม่บังคับ)</h3>
+<p>ปิดไว้เป็นค่าเริ่มต้น ภาพถ่ายทั่วไปไม่ต้องใช้ ส่วนภาพจากกล้องจุลทรรศน์มักมีขอบมืดหรืออมสี (เช่น สีชมพู)
+วิธีแก้สำหรับภาพนิ่งและไทม์แลปส์:</p>
+<ol>
+<li>เลือก <strong>ภาพนิ่ง</strong> โฟกัสให้ชัด แล้วรอให้ค่าอัตโนมัตินิ่ง (หรือกด <strong>ล็อก</strong>)</li>
+<li>เลื่อนไปยังบริเวณว่างที่แสงปกติ ไม่มีเซลล์ ฝุ่น หรือสเกล</li>
+<li><em>ภาพ → ปรับพื้นหลังให้สม่ำเสมอ → ถ่ายภาพพื้นหลัง…</em> แล้วกด <strong>OK</strong> การแก้ไขจะเปิดเอง</li>
+</ol>
+<p>ความสว่างและสีกลางภาพคงเดิม แอพจะไม่รับภาพพื้นหลังที่มืดเกินไป สว่างเกินไป หรือมีวัตถุอยู่
+ให้ถ่ายใหม่ทุกครั้งที่เปลี่ยนเลนส์วัตถุหรือแสง แอพเก็บไว้หนึ่งภาพต่อกล้องหนึ่งรุ่น ปิดได้ทุกเมื่อที่สวิตช์
+<strong>แก้แสงและสีที่ไม่สม่ำเสมอ</strong> ไม่มีผลกับวิดีโอ ภาพที่ถ่ายระหว่างอัดวิดีโอ และไฟล์ RAW (DNG)
+ไฟล์ JSON ของภาพที่แก้แล้วจะมี <code>"flat_field": {"applied": true, …}</code>
+การแก้นี้ทำให้ภาพดูสม่ำเสมอ ไม่เหมาะกับงานวัดความเข้มแสง</p>
 <p><a id="s11"></a></p>
 <h2 id="11">11. ไฟล์ภาพนิ่ง</h2>
 <p><em>บันทึก → ภาพนิ่ง</em>:</p>
@@ -545,7 +558,7 @@ bash install.sh
   ตัวอย่างและบันทึกย่อ การตั้งค่าทั้งหมด ค่าที่ส่งให้กล้อง และ metadata ของกล้องสำหรับภาพนั้น:</li>
 </ul>
 <pre><code class="language-json">{
-  &quot;app&quot;: &quot;PiCamVision&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;kind&quot;: &quot;photo&quot;,
+  &quot;app&quot;: &quot;PiCamVision&quot;, &quot;version&quot;: &quot;1.0.1&quot;, &quot;kind&quot;: &quot;photo&quot;,
   &quot;files&quot;: [&quot;IMG_paramecium_A1_20261218_101530_0007.png&quot;],
   &quot;camera&quot;: {&quot;model&quot;: &quot;imx477&quot;, &quot;name&quot;: &quot;HQ Camera&quot;, &quot;sensor_size&quot;: [4056, 3040], &quot;tuning&quot;: &quot;imx477_scientific.json&quot;},
   &quot;sample&quot;: &quot;paramecium_A1&quot;, &quot;note&quot;: &quot;เลนส์ 10x, 25 °C&quot;,
@@ -857,7 +870,7 @@ RPi_Cam_Web_Interface (Silvan Melchior, Robert Tidey) ซึ่งเป็น M
 <p>MIT License – ใช้ คัดลอก แก้ไข และเผยแพร่ได้ฟรี · Raspberry Pi เป็นเครื่องหมายการค้าของ Raspberry Pi Ltd.
 PiCamVision ไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Raspberry Pi Ltd.</p></article>
 </div>
-<footer><div class="wrap">PiCamVision 1.0.0 · © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID)
+<footer><div class="wrap">PiCamVision 1.0.1 · © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID)
 Research Laboratory, Chulalongkorn University · MIT · <a href="https://github.com/myelosoft/PiCamVision/edit/main/docs/manual/MANUAL_TH.md">แก้ไขหน้านี้</a></div></footer>
 </body>
 </html>

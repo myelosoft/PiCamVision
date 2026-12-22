@@ -80,7 +80,8 @@ def yuv420_to_rgb(arr, width):
         h = arr.shape[0] * 2 // 3
         y = arr[:h, :width]
         return np.repeat(y[..., None], 3, axis=2)
-    rgb = cv2.cvtColor(arr, cv2.COLOR_YUV420p2RGB)
+    # I420 (U before V). OpenCV's COLOR_YUV420p2RGB is YV12 and would swap red and blue.
+    rgb = cv2.cvtColor(arr, cv2.COLOR_YUV2RGB_I420)
     return rgb[:, :width]
 
 

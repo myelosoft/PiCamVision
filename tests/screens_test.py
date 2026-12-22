@@ -15,8 +15,8 @@ os.environ["HOME"] = HOME
 os.environ.setdefault("QT_QPA_PLATFORM", "xcb")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from PyQt5.QtCore import QPoint, QPointF, Qt, QTimer  # noqa: E402
-from PyQt5.QtGui import QWheelEvent  # noqa: E402
+from PyQt5.QtCore import QEvent, QPoint, QPointF, Qt, QTimer  # noqa: E402
+from PyQt5.QtGui import QMouseEvent, QWheelEvent  # noqa: E402
 from PyQt5.QtTest import QTest  # noqa: E402
 from PyQt5.QtWidgets import (QApplication, QCheckBox, QLabel, QPushButton, QScrollArea,  # noqa: E402
                              QToolButton)
@@ -163,6 +163,54 @@ def run():
     QTest.keyClick(sl, Qt.Key_Right)
     pump(0.3)
     check(cfg["contrast"] > before, "arrow key changes a focused slider")
+    # finger scrolling (touch arrives as mouse events on Raspberry Pi OS)
+    w.tabs.setCurrentIndex(0)
+    w.on_ui_scale("1.0")
+    w.resize(1024, 600)
+    w.tabs.setCurrentIndex(1)
+    pump(0.5)
+    bar = w.tabs.widget(1).verticalScrollBar()
+
+    def drag(wd, dx, dy, steps=8):
+        c = wd.rect().center()
+        QTest.mousePress(wd, Qt.LeftButton, Qt.NoModifier, c)
+        for i in range(1, steps + 1):
+            q = wd.mapFromGlobal(g0 + QPoint(dx * i // steps, dy * i // steps))
+            QApplication.sendEvent(wd, QMouseEvent(QEvent.MouseMove, QPointF(q), QPointF(wd.mapToGlobal(q)),
+                                                   Qt.NoButton, Qt.LeftButton, Qt.NoModifier))
+            pump(0.02)
+        QTest.mouseRelease(wd, Qt.LeftButton, Qt.NoModifier, wd.mapFromGlobal(g0 + QPoint(dx, dy)))
+    sl = w.rows["contrast"].slider
+    before = cfg["contrast"]
+    g0 = sl.mapToGlobal(sl.rect().center())
+    drag(sl, 3, -120)
+    v1 = bar.value()
+    pump(0.8)
+    check(v1 >= 110 and cfg["contrast"] == before, f"vertical finger drag on a slider scrolls ({v1}) and keeps its value")
+    check(bar.value() > v1, f"the list glides after a fast swipe ({v1} -> {bar.value()})")
+    pump(1.5)      # let the glide finish
+    bar.setValue(0)
+    pump(0.3)
+    g0 = sl.mapToGlobal(sl.rect().center())
+    drag(sl, 60, 2)
+    pump(0.2)
+    check(cfg["contrast"] != before and bar.value() == 0, f"horizontal finger drag moves the slider ({before} -> {cfg['contrast']}, scroll {bar.value()})")
+    v = cfg["contrast"]
+    QTest.mouseClick(w.rows["contrast"].plus, Qt.LeftButton)
+    pump(0.2)
+    check(cfg["contrast"] > v, "a tap on + still works")
+    QTest.mousePress(w.rows["contrast"].plus, Qt.LeftButton)
+    v = cfg["contrast"]
+    pump(1.2)
+    QTest.mouseRelease(w.rows["contrast"].plus, Qt.LeftButton)
+    check(cfg["contrast"] > v + 0.15, "press and hold on + repeats")
+    w.tabs.setCurrentIndex(0)
+    pump(0.3)
+    a = w.sw_auto.isChecked()
+    QTest.mouseClick(w.sw_auto.box, Qt.LeftButton, Qt.NoModifier, QPoint(10, w.sw_auto.box.height() // 2))
+    QTest.mouseClick(w.sw_auto.label, Qt.LeftButton)
+    pump(0.2)
+    check(w.sw_auto.isChecked() == a, "taps on a switch and its label both toggle")
     print("RESULT:", "PASS" if not problems else f"{len(problems)} problem(s)")
     w.close()
     app.quit()

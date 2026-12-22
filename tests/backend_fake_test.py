@@ -38,12 +38,31 @@ def one(sensor, platform):
 
     tmp = tempfile.mkdtemp()
     log = []
+    # two installed tuning files for this sensor
+    from pcv import camera_db
+    tdir = os.path.join(tmp, "pisp" if platform == "PISP" else "vc4")
+    os.makedirs(tdir)
+    for n in (f"{sensor}_scientific.json", f"{sensor}_noir.json", "other_noir.json"):
+        open(os.path.join(tdir, n), "w").write("{}")
+    camera_db.TUNING_DIRS[:] = [tdir]
+    for want in (f"{sensor}_scientific.json", f"{sensor}_noir.json", "", "other_noir.json", "missing.json", ""):
+        tb = Picam2Backend(log=log.append)
+        c = tb.open(0, want)
+        exp = want if want.startswith(sensor) else ""
+        act = os.path.basename(tb.picam2.active_tuning or "")
+        check(c.tuning == exp and act == exp, f"tuning {want!r}: reported {c.tuning!r}, active {act!r}")
+        tb.close()
+    log.clear()
     b = Picam2Backend(log=log.append)
     caps = b.open(0, "")
     cfg = cfgmod.load("/nonexistent")
     check(caps.model == sensor and caps.has_raw, "caps model / raw")
     check(caps.has_af == (sensor == "imx708"), "AF detection")
     check(caps.platform == ("pi5" if platform == "PISP" else "pi4"), "platform")
+    real = picamera2.SENSORS[sensor]
+    check(caps.controls["ExposureTime"][1] == real["exp"][1], f"shutter limit {caps.controls['ExposureTime']}")
+    check(caps.controls["AnalogueGain"][1] == real["gain"][1], f"gain limit {caps.controls['AnalogueGain']}")
+    check(1e6 / caps.controls["FrameDurationLimits"][0] >= max(m[1] for m in real["modes"]) - 1, "frame rate limit")
     # photo mode
     main = b.configure("photo", cfg)
     conf = [c for c in picamera2.CALLS if c[0] == "configure"][-1]
@@ -75,7 +94,9 @@ def one(sensor, platform):
         c = dict(cfg, photo_size=key)
         files, md, real = b.capture_still(os.path.join(tmp, "size_" + key), "jpg", c,
                                           build_controls(c, caps, "photo", for_still=True), still_size(c, caps))
-        check(tuple(real) == tuple(sz) or abs(real[0] - sz[0]) <= 2, f"still size {key}: {real} vs {sz}")
+        ss = [x for x in picamera2.CALLS if x[0] == "still_sensor"][-1][1]
+        check(ss == caps.sensor_size, f"photo {key} reads the whole sensor ({ss})")
+        check(tuple(real) == tuple(sz) or abs(real[0] - sz[0]) <= 1, f"still size {key}: {real} vs {sz}")
     c = dict(cfg, auto=False, ae_auto=False, shutter_us=8_000_000, gain=4.0)
     ctl = build_controls(c, caps, "photo", for_still=True)
     exp_ok = ctl["ExposureTime"] == min(8_000_000, caps.controls["ExposureTime"][1])
@@ -90,6 +111,8 @@ def one(sensor, platform):
             b.configure("video", c)
             rgb, md = b.read()
             check(rgb.ndim == 3 and rgb.shape[2] == 3, f"video live frame {vf} {vs}")
+        check(abs(int(rgb[..., 0].mean()) - 180) < 6 and abs(int(rgb[..., 2].mean()) - 200) < 6,
+              f"video live colours (R, B) = {rgb[..., 0].mean():.0f}, {rgb[..., 2].mean():.0f}, expected 180, 200")
         path = os.path.join(tmp, f"vid_{vf}.{VIDEO_FORMATS[vf][2]}")
         b.start_recording(path, c)
         for _ in range(3):

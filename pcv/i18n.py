@@ -148,6 +148,26 @@ T = {
     "zoom": ("Digital zoom", "ซูมดิจิทัล"),
     "zoom_hint": ("Zoom crops the centre of the sensor; saved photos are cropped the same way.",
                   "ซูมคือการตัดกลางภาพจากเซนเซอร์ ภาพที่บันทึกจะถูกตัดแบบเดียวกัน"),
+    "flat_title": ("Even background", "ปรับพื้นหลังให้สม่ำเสมอ"),
+    "flat_switch": ("Correct uneven light and colour", "แก้แสงและสีที่ไม่สม่ำเสมอ"),
+    "flat_take": ("Take background picture…", "ถ่ายภาพพื้นหลัง…"),
+    "flat_ref": ("Background picture from", "ใช้ภาพพื้นหลังเมื่อ"),
+    "flat_none": ("No background picture yet: take one first.", "ยังไม่มีภาพพื้นหลัง ให้ถ่ายก่อน"),
+    "flat_hint": ("For microscopes and other setups where the edges look dark or tinted. Not needed for "
+                  "ordinary photos. Take a new background picture after changing the objective or the light. "
+                  "Works on photos and time-lapse, not on video or RAW (DNG).",
+                  "สำหรับกล้องจุลทรรศน์หรืองานที่ขอบภาพมืดหรือสีเพี้ยน ภาพถ่ายทั่วไปไม่ต้องใช้ "
+                  "ถ่ายภาพพื้นหลังใหม่ทุกครั้งที่เปลี่ยนเลนส์วัตถุหรือแสง "
+                  "มีผลกับภาพนิ่งและไทม์แลปส์ ไม่มีผลกับวิดีโอและ RAW (DNG)"),
+    "flat_confirm": ("Move to an empty, evenly lit area (no cells, dust or scale), then press OK.",
+                     "เลื่อนไปยังบริเวณว่างที่แสงปกติ (ไม่มีเซลล์ ฝุ่น หรือสเกล) แล้วกด OK"),
+    "flat_busy": ("Taking background…", "กำลังถ่ายพื้นหลัง…"),
+    "flat_done": ("Background picture saved, correction is on", "บันทึกภาพพื้นหลังแล้ว เปิดการแก้ไขแล้ว"),
+    "flat_dark": ("Too dark for a background picture", "ภาพมืดเกินไปสำหรับใช้เป็นพื้นหลัง"),
+    "flat_bright": ("Too bright: parts of the picture are pure white", "สว่างเกินไป มีบางส่วนเป็นสีขาวล้วน"),
+    "flat_not_empty": ("The area is not empty: move away from objects and try again",
+                       "บริเวณนี้ไม่ว่าง ให้เลื่อนหนีวัตถุแล้วลองใหม่"),
+    "flat_photo_mode": ("Switch to Photo mode first", "เปลี่ยนเป็นโหมดภาพนิ่งก่อน"),
     "tuning_title": ("Colour tuning", "การปรับสีของเซนเซอร์"),
     "tuning": ("Tuning file", "ไฟล์ปรับจูน"),
     "tuning_default": ("Default (recommended)", "ค่าเริ่มต้น (แนะนำ)"),
