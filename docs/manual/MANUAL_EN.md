@@ -92,7 +92,7 @@ The installer:
 
 - installs the system packages `python3-picamera2 python3-pyqt5 python3-opencv python3-numpy python3-pil python3-av ffmpeg fonts-thai-tlwg` (asks for your password once),
 - copies the app to `~/PiCamVision`,
-- adds **PiCamVision** to the menu (Graphics / Sound & Video) and, if you agree, to the desktop,
+- adds **PiCamVision** to the menu (Graphics) and, if you agree, to the desktop,
 - lists the cameras it finds.
 
 Options: `--dir PATH` (install somewhere else), `--autostart` (start after login, good for a kiosk or

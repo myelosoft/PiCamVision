@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The app appears only under Graphics in the menu (was also under Education, Science and Sound & Video).
+
 ## 1.0.1 – 2026-12-22
 Recommended for everyone: 1.0.0 cannot record video on a Raspberry Pi 5. Tested on a Pi 5 with the HQ Camera.
 - New, optional: **Even background** (Image tab, off by default) removes dark or tinted edges in photos with the help

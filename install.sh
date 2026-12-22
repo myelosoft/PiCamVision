@@ -81,7 +81,7 @@ Comment[th]=ถ่ายภาพ วิดีโอ และไทม์แล
 Exec=$DEST/run.sh
 Icon=$DEST/assets/picamvision.png
 Terminal=false
-Categories=Graphics;Photography;AudioVideo;Video;Education;Science;
+Categories=Graphics;Photography;
 Keywords=camera;picamera;rpicam;libcamera;photo;video;timelapse;microscope;
 StartupWMClass=picamvision
 EOF
@@ -106,6 +106,6 @@ else
 fi
 
 echo
-echo "Done. Start $APP from the menu (Graphics / Sound & Video) or run:"
+echo "Done. Start $APP from the menu (Graphics) or run:"
 echo "   $DEST/run.sh            (real camera)"
 echo "   $DEST/run.sh --demo     (no camera needed)"

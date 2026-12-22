@@ -93,7 +93,7 @@ bash install.sh
 
 - ติดตั้งแพ็กเกจระบบ `python3-picamera2 python3-pyqt5 python3-opencv python3-numpy python3-pil python3-av ffmpeg fonts-thai-tlwg` (ถามรหัสผ่านครั้งเดียว)
 - คัดลอกแอพไปที่ `~/PiCamVision`
-- เพิ่ม **PiCamVision** ในเมนู (Graphics / Sound & Video) และบนเดสก์ท็อปถ้าคุณตกลง
+- เพิ่ม **PiCamVision** ในเมนู (Graphics) และบนเดสก์ท็อปถ้าคุณตกลง
 - แสดงรายชื่อกล้องที่พบ
 
 ตัวเลือก: `--dir PATH` (ติดตั้งที่อื่น), `--autostart` (เปิดเองหลังล็อกอิน เหมาะกับเครื่องประจำห้องแล็บ),
